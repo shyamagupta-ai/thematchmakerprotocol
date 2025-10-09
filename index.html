@@ -159,13 +159,13 @@
 
         <section id="workflow" class="text-center mb-20 section-fade-in">
             <h2 class="text-3xl font-bold mb-4">⚙️ The Agent's Workflow</h2>
-            <p class="max-w-3xl mx-auto text-increff-coral mb-12">The agent follows a systematic **five-step** process to ensure a comprehensive and data-driven approach to partner discovery and evaluation.</p>
+            <p class="max-w-3xl mx-auto text-increff-coral mb-12">The agent follows a systematic five-step process to ensure a comprehensive and data-driven approach to partner discovery, evaluation, and engagement.</p>
             <div class="grid md:grid-cols-5 gap-4">
                 <div class="flex items-center">
                     <div class="bg-white p-6 rounded-lg shadow-md w-full text-center hover:shadow-xl transition-shadow">
                         <div class="mx-auto flex items-center justify-center h-16 w-16 rounded-full bg-blue-100 text-increff-blue text-2xl font-bold mb-4">1️⃣</div>
                         <h3 class="font-semibold text-lg mb-2">Discover</h3>
-                        <p class="text-gray-600 text-sm">Intelligently scans the web to identify potential partners based on specific criteria like geography and industry focus.</p>
+                        <p class="text-gray-600 text-sm">Intelligently scans the web to identify potential partners based on specific criteria.</p>
                     </div>
                     <div class="hidden md:block w-full h-1 bg-gray-200"></div>
                 </div>
@@ -173,7 +173,7 @@
                     <div class="bg-white p-6 rounded-lg shadow-md w-full text-center hover:shadow-xl transition-shadow">
                         <div class="mx-auto flex items-center justify-center h-16 w-16 rounded-full bg-blue-100 text-increff-blue text-2xl font-bold mb-4">2️⃣</div>
                         <h3 class="font-semibold text-lg mb-2">Research</h3>
-                        <p class="text-gray-600 text-sm">Automatically gathers crucial intelligence, including contact info for key decision-makers and company details.</p>
+                        <p class="text-gray-600 text-sm">Automatically gathers crucial intelligence, including company details and client portfolios.</p>
                     </div>
                     <div class="hidden md:block w-full h-1 bg-gray-200"></div>
                 </div>
@@ -195,8 +195,8 @@
                 </div>
                 <div class="bg-white p-6 rounded-lg shadow-md w-full text-center hover:shadow-xl transition-shadow">
                     <div class="mx-auto flex items-center justify-center h-16 w-16 rounded-full bg-blue-100 text-increff-blue text-2xl font-bold mb-4">5️⃣</div>
-                    <h3 class="font-semibold text-lg mb-2">Outreach</h3>
-                    <p class="text-gray-600 text-sm">Identifies key decision-makers, their contact details, and drafts personalized email content for efficient engagement.</p>
+                    <h3 class="font-semibold text-lg mb-2">🎯 Outreach</h3>
+                    <p class="text-gray-600 text-sm">Identifies POCs, email IDs, and drafts personalized outreach emails, reducing reliance on external tools.</p>
                 </div>
             </div>
         </section>
@@ -270,8 +270,17 @@
                         </div>
                     </div>
                     <div class="lg:col-span-2 bg-blue-50 p-6 rounded-lg">
-                        <h3 class="font-bold text-lg mb-3">Executive Summary</h3>
+                        <h3 class="font-bold text-lg mb-3">Executive Summary & Key Metrics</h3>
                         <div class="grid md:grid-cols-2 gap-4 text-sm">
+                            <div class="col-span-2">
+                                <h4 class="font-bold text-gray-700 text-lg mb-1">Overall Partner Metrics:</h4>
+                                <ul class="list-disc pl-5 space-y-1 text-gray-600" id="summary-metrics">
+                                    <li>Total Partners Evaluated: <span class="font-semibold" id="total-partners">0</span></li>
+                                    <li>High Potential (Score > 12): <span class="font-semibold text-green-600" id="high-potential-count">0</span></li>
+                                    <li>Strong Fit (Score 9 - 12): <span class="font-semibold text-amber-600" id="strong-fit-count">0</span></li>
+                                    <li>Low Priority (Score < 9): <span class="font-semibold text-red-600" id="low-priority-count">0</span></li>
+                                </ul>
+                            </div>
                             <div>
                                 <p class="font-semibold text-gray-700">Top Recommendation</p>
                                 <p id="summary-top-rec" class="text-gray-600">-</p>
@@ -284,7 +293,7 @@
                                 <p class="font-semibold text-gray-700">Best Industry Fit</p>
                                 <p id="summary-industry-fit" class="text-gray-600">-</p>
                             </div>
-                             <div>
+                            <div>
                                 <p class="font-semibold text-gray-700">Highest Priority Type</p>
                                 <p id="summary-type-fit" class="text-gray-600">-</p>
                             </div>
@@ -310,6 +319,7 @@
                                 <option value="Consulting">Consulting Partners</option>
                                 <option value="Technology">Technology Partners</option>
                                 <option value="3PL">3PL Partners</option>
+                                <option value="Other">Other Partners</option>
                             </select>
                             <select id="sort-by" class="border border-gray-300 rounded-md px-3 py-1.5 text-sm focus:ring-blue-500 focus:border-blue-500">
                                 <option value="totalScore">Sort by Score</option>
@@ -339,49 +349,49 @@
                     regions: "North America, SEA", industryFocus: "Exclusive D2C & Fashion", services: "GTM Strategy, Sales Outsourcing", clients: "Top D2C Brands",
                     decisionMaker: "Jane Doe", title: "CEO", linkedin: "https://linkedin.com/in/janedoe", email: "jane.doe@retailgrowth.com", phone: "+1-123-456-7890", 
                     website: "https://retailgrowthexperts.com", companyLinkedin: "https://linkedin.com/company/retailgrowth",
-                    partnershipProgram: "Standard referral program", integration: "N/A", revenue: "High", risks: "None identified", sources: "Website, public records", outreachEmail: "N/A"
+                    partnershipProgram: "Standard referral program", integration: "N/A", revenue: "High", risks: "None identified", sources: "Website, public records", outreachEmail: "N/A", detailedAnalysis: "No detailed analysis available."
                 },
                 { 
                     name: "Supply Chain Innovators", type: "Consulting", subType: "Consultancy Firms", geographicScore: 3, industryScore: 4, partnerTypeScore: 2, ippScore: 3, totalScore: 12, 
                     regions: "Europe", industryFocus: "Fashion & Retail Logistics", services: "Digital Transformation, WMS Implementation", clients: "Major European Retailers",
                     decisionMaker: "John Smith", title: "Managing Partner", linkedin: "https://linkedin.com/in/johnsmith", email: "john.smith@supplychaininnovators.com", phone: "+44-20-1234-5678", 
                     website: "https://supplychaininnovators.com", companyLinkedin: "https://linkedin.com/company/supplychaininnovators",
-                    partnershipProgram: "Strategic consulting partnership", integration: "SAP, Oracle", revenue: "Medium", risks: "Project-based work", sources: "Website, industry reports", outreachEmail: "N/A"
+                    partnershipProgram: "Strategic consulting partnership", integration: "SAP, Oracle", revenue: "Medium", risks: "Project-based work", sources: "Website, industry reports", outreachEmail: "N/A", detailedAnalysis: "No detailed analysis available."
                 },
                 { 
                     name: "Fusion Tech Integrators", type: "Technology", subType: "System Integrators", geographicScore: 4, industryScore: 2, partnerTypeScore: 1, ippScore: 2, totalScore: 9, 
                     regions: "India, Middle East", industryFocus: "General Retail with some Fashion", services: "ERP Integration, OMS Solutions", clients: "Various Retail Chains",
                     decisionMaker: "Priya Sharma", title: "CTO", linkedin: "https://linkedin.com/in/priyasharma", email: "priya.sharma@fusiontech.com", phone: "+91-98765-43210", 
                     website: "https://fusiontech.com", companyLinkedin: "https://linkedin.com/company/fusiontech",
-                    partnershipProgram: "Integration partner program", integration: "All major ERPs", revenue: "Medium", risks: "Broad industry focus", sources: "Website, client testimonials", outreachEmail: "N/A"
+                    partnershipProgram: "Integration partner program", integration: "All major ERPs", revenue: "Medium", risks: "Broad industry focus", sources: "Website, client testimonials", outreachEmail: "N/A", detailedAnalysis: "No detailed analysis available."
                 },
                 { 
                     name: "Global Omni Solutions", type: "Consulting", subType: "Digital Transformation Specialists", geographicScore: 4, industryScore: 3, partnerTypeScore: 2, ippScore: 2, totalScore: 11, 
                     regions: "North America", industryFocus: "Strong Fashion & Retail", services: "System Integration, Merchandising Planning", clients: "Large Department Stores",
                     decisionMaker: "Michael Chen", title: "VP, Consulting", linkedin: "https://linkedin.com/in/michaelchen", email: "michael.chen@globalomni.com", phone: "+1-234-567-8901", 
                     website: "https://globalomni.com", companyLinkedin: "https://linkedin.com/company/globalomni",
-                    partnershipProgram: "Joint solution development", integration: "Custom API development", revenue: "High", risks: "None identified", sources: "Website, industry events", outreachEmail: "N/A"
+                    partnershipProgram: "Joint solution development", integration: "Custom API development", revenue: "High", risks: "None identified", sources: "Website, industry events", outreachEmail: "N/A", detailedAnalysis: "No detailed analysis available."
                 },
                 { 
                     name: "MENA Logistics Co.", type: "3PL", subType: "Warehousing Firms", geographicScore: 4, industryScore: 1, partnerTypeScore: 1, ippScore: 1, totalScore: 7, 
                     regions: "Middle East", industryFocus: "General Retail", services: "Warehousing, Last-Mile Delivery", clients: "E-commerce Platforms",
                     decisionMaker: "Ahmed Al-Farsi", title: "Operations Director", linkedin: "https://linkedin.com/in/ahmedalfarsi", email: "ahmed.alfarsi@menalogistics.com", phone: "+971-50-123-4567", 
                     website: "https://menalogistics.com", companyLinkedin: "https://linkedin.com/company/menalogistics",
-                    partnershipProgram: "Preferred vendor", integration: "Basic API connection", revenue: "Medium", risks: "Limited fashion focus", sources: "Website, direct outreach", outreachEmail: "N/A"
+                    partnershipProgram: "Preferred vendor", integration: "Basic API connection", revenue: "Medium", risks: "Limited fashion focus", sources: "Website, direct outreach", outreachEmail: "N/A", detailedAnalysis: "No detailed analysis available."
                 },
                 { 
                     name: "Euro Fashion Connect", type: "Sales", subType: "Agency Partners", geographicScore: 3, industryScore: 4, partnerTypeScore: 3, ippScore: 3, totalScore: 13, 
                     regions: "Europe", industryFocus: "Exclusive Fashion & Lifestyle", services: "Brand Representation, Market Entry", clients: "Boutique & Luxury Brands",
                     decisionMaker: "Isabella Rossi", title: "Founder", linkedin: "https://linkedin.com/in/isabellarossi", email: "isabella.rossi@eurofashion.com", phone: "+33-1-2345-6789", 
                     website: "https://eurofashionconnect.com", companyLinkedin: "https://linkedin.com/company/eurofashionconnect",
-                    partnershipProgram: "Co-selling agreement", integration: "N/A", revenue: "Medium", risks: "Small team", sources: "Website, industry networking", outreachEmail: "N/A"
+                    partnershipProgram: "Co-selling agreement", integration: "N/A", revenue: "Medium", risks: "Small team", sources: "Website, industry networking", outreachEmail: "N/A", detailedAnalysis: "No detailed analysis available."
                 },
                 { 
                     name: "APAC Digital Commerce", type: "Technology", subType: "Marketplaces", geographicScore: 4, industryScore: 3, partnerTypeScore: 1, ippScore: 2, totalScore: 10, 
                     regions: "SEA", industryFocus: "Strong focus on e-commerce", services: "Marketplace Integration, Analytics Platforms", clients: "Online Retailers",
                     decisionMaker: "Lim Wei", title: "Head of Partnerships", linkedin: "https://linkedin.com/in/limwei", email: "lim.wei@apacdigital.com", phone: "+65-6123-4567", 
                     website: "https://apacdigitalcommerce.com", companyLinkedin: "https://linkedin.com/company/apacdigitalcommerce",
-                    partnershipProgram: "App store integration", integration: "Shopify, Magento", revenue: "High", risks: "Marketplace dependence", sources: "Website, tech blogs", outreachEmail: "N/A"
+                    partnershipProgram: "App store integration", integration: "Shopify, Magento", revenue: "High", risks: "Marketplace dependence", sources: "Website, tech blogs", outreachEmail: "N/A", detailedAnalysis: "No detailed analysis available."
                 },
                 {
                     name: "Axind", type: "Technology", subType: "Technology & Sales Partner", totalScore: 11, geographicScore: 4, industryScore: 4, partnerTypeScore: 2, ippScore: 1,
@@ -394,7 +404,7 @@
                     integration: "Universal connectivity; specific integrations with SAP, Oracle, Microsoft Dynamics, Shopify.",
                     revenue: "Small company (35 people), but profitable with key international clients.",
                     risks: "Small team size may limit bandwidth for large integrations. Product overlap requires careful positioning.",
-                    sources: "Internal CEO Call Notes, axind.com, axind.com Customer Stories", outreachEmail: "N/A"
+                    sources: "Internal CEO Call Notes, axind.com, axind.com Customer Stories", outreachEmail: "N/A", detailedAnalysis: "No detailed analysis available."
                 },
                 {
                     name: "Rabitat", type: "Technology", subType: "D2C Brand / Tech Partner", totalScore: 13, geographicScore: 4, industryScore: 4, partnerTypeScore: 3, ippScore: 2,
@@ -408,380 +418,351 @@
                     revenue: "Recently raised INR 40 Cr in Series A, indicating significant growth.",
                     risks: "Typical risks for a high-growth D2C brand, such as managing scalability and operational complexity, which Increff's solutions can mitigate.",
                     sources: "rabitat.com, LinkedIn, Tracxn, Entrepreneur.com",
-                    outreachEmail: `Subject: Scaling Rabitat's Growth with Smart Inventory & Fulfillment\n\nTo: sumit.suneja@merlinbrands.com\nCc: Siddharth Suneja\n\nDear Sumit,\n\nI've been following Rabitat's journey and am impressed with your growth in the D2C kids' essentials market. Your focus on quality and design has clearly resonated with parents.\n\nAs you continue to scale, managing inventory, optimizing fulfillment, and ensuring a seamless customer experience become increasingly complex. At Increff, we specialize in helping high-growth D2C brands like yours tackle these challenges head-on. Our solutions are designed to:\n\n- **Improve Inventory Accuracy:** Gain real-time visibility into your stock across all channels to prevent stockouts and overstocking.\n- **Streamline Order Fulfillment:** Automate your order processing and warehouse operations to reduce fulfillment time and errors.\n- **Enhance Merchandising Decisions:** Leverage data-driven insights for demand forecasting, assortment planning, and pricing optimization.\n\nWe've helped over 150 global brands, including many in the fashion and lifestyle space, achieve significant improvements in efficiency and profitability.\n\nI am confident that Increff's solutions can help Rabitat build a robust and scalable operational backbone to support your future growth.\n\nWould you be open to a brief 15-minute call next week to explore how we can help you achieve your business goals?\n\nBest regards,\n\nShyama Gupta\nPartner Discovery Specialist\nIncreff`
+                    outreachEmail: `Subject: Scaling Rabitat's Growth with Smart Inventory & Fulfillment\n\nTo: sumit.suneja@merlinbrands.com\nCc: Siddharth Suneja\n\nDear Sumit,\n\nI've been following Rabitat's journey and am impressed with your growth in the D2C kids' essentials market. Your focus on quality and design has clearly resonated with parents.\n\nAs you continue to scale, managing inventory, optimizing fulfillment, and ensuring a seamless customer experience become increasingly complex. At Increff, we specialize in helping high-growth D2C brands like yours tackle these challenges head-on. Our solutions are designed to:\n\n- **Improve Inventory Accuracy:** Gain real-time visibility into your stock across all channels to prevent stockouts and overstocking.\n- **Streamline Order Fulfillment:** Automate your order processing and warehouse operations to reduce fulfillment time and errors.\n- **Enhance Merchandising Decisions:** Leverage data-driven insights for demand forecasting, assortment planning, and pricing optimization.\n\nWe've helped over 150 global brands, including many in the fashion and lifestyle space, achieve significant improvements in efficiency and profitability.\n\nI am confident that Increff's solutions can help Rabitat build a robust and scalable operational backbone to support your future growth.\n\nWould you be open to a brief 15-minute call next week to explore how we can help you achieve your business goals?\n\nBest regards,\n\nShyama Gupta\nPartner Discovery Specialist\nIncreff`,
+                    detailedAnalysis: "No detailed analysis available."
                 },
                 {
-                    name: "AdYogi",      type: "Sales", subType: "SaaS / Sales Partner",      totalScore: 11,      geographicScore: 4,      industryScore: 4,      partnerTypeScore: 3,      ippScore: 2,      regions: "India",      industryFocus: "E-commerce, D2C",      services: "SaaS performance automation tool for e-commerce businesses.",      clients: "Shopify Partners",      decisionMaker: "Anshuk Aggarwal, Rohin Mittal",      title: "Co-founders",      linkedin: "https://www.linkedin.com/in/anshukaggarwal/",      email: "support@adyogi.com",      phone: "+91 8879097750",      website: "https://www.adyogi.com/",      companyLinkedin: "https://www.linkedin.com/company/adyogi/",      partnershipProgram: "Evidence of partnership with Shopify.",      integration: "Shopify",      revenue: "",      risks: "Primary focus on advertising automation may be narrower than full-suite sales.",      sources: "https://www.zoominfo.com/c/adyogi/411677202, https://www.adyogi.com/about, https://www.shopify.com/partners/directory/partner/capacus-inc", outreachEmail: "N/A"
+                    name: "AdYogi", type: "Sales", subType: "SaaS / Sales Partner", totalScore: 11, geographicScore: 4, industryScore: 4, partnerTypeScore: 3, ippScore: 2, regions: "India", industryFocus: "E-commerce, D2C", services: "SaaS performance automation tool for e-commerce businesses.", clients: "Shopify Partners", decisionMaker: "Anshuk Aggarwal, Rohin Mittal", title: "Co-founders", linkedin: "https://www.linkedin.com/in/anshukaggarwal/", email: "support@adyogi.com", phone: "+91 8879097750", website: "https://www.adyogi.com/", companyLinkedin: "https://www.linkedin.com/company/adyogi/", partnershipProgram: "Evidence of partnership with Shopify.", integration: "Shopify", revenue: "", risks: "Primary focus on advertising automation may be narrower than full-suite sales.", sources: "https://www.zoominfo.com/c/adyogi/411677202, https://www.adyogi.com/about, https://www.shopify.com/partners/directory/partner/capacus-inc", outreachEmail: "N/A", detailedAnalysis: "No detailed analysis available."
                 },
                 {
-                    name: "AquaOrange",      type: "Consulting", subType: "Consulting Partner",      totalScore: 10,      geographicScore: 4,      industryScore: 3,      partnerTypeScore: 2,      ippScore: 1,      regions: "Southeast Asia",      industryFocus: "E-commerce, Supply Chain, Digital Transformation",      services: "Specializing in AI, data, e-commerce, and supply chain solutions.",      clients: "Not specified",      decisionMaker: "Sachin Ugale", title: "Founder & CEO", linkedin: "https://www.linkedin.com/in/sachin-ugale-96032a1/", email: "info@aquaorange.com", phone: "+66 81 839 6933", website: "https://www.aquaorange.com/", companyLinkedin: "https://www.linkedin.com/company/aquaorange-co--ltd-/", partnershipProgram: "Not specified", integration: "Experience with various e-commerce platforms.", revenue: "", risks: "Primary focus is on Southeast Asia, which may require specific GTM strategy.", sources: "https://www.aquaorange.com/, https://www.linkedin.com/company/aquaorange-co--ltd-/", outreachEmail: "N/A"
+                    name: "AquaOrange", type: "Consulting", subType: "Consulting Partner", totalScore: 10, geographicScore: 4, industryScore: 3, partnerTypeScore: 2, ippScore: 1, regions: "Southeast Asia", industryFocus: "E-commerce, Supply Chain, Digital Transformation", services: "Specializing in AI, data, e-commerce, and supply chain solutions.", clients: "Not specified", decisionMaker: "Sachin Ugale", title: "Founder & CEO", linkedin: "https://www.linkedin.com/in/sachin-ugale-96032a1/", email: "info@aquaorange.com", phone: "+66 81 839 6933", website: "https://www.aquaorange.com/", companyLinkedin: "https://www.linkedin.com/company/aquaorange-co--ltd-/", partnershipProgram: "Not specified", integration: "Experience with various e-commerce platforms.", revenue: "", risks: "Primary focus is on Southeast Asia, which may require specific GTM strategy.", sources: "https://www.aquaorange.com/, https://www.linkedin.com/company/aquaorange-co--ltd-/", outreachEmail: "N/A", detailedAnalysis: "No detailed analysis available."
                 },
                 {
-                    name: "AJIO",      type: "Technology", subType: "Online Marketplace",      totalScore: 8,      geographicScore: 4,      industryScore: 4,      partnerTypeScore: 1,      ippScore: 1,      regions: "India",      industryFocus: "Fashion Retail, Online Marketplace",      services: "Online fashion and lifestyle brand.",      clients: "Part of Reliance Retail.",      decisionMaker: "Vineeth Nair", title: "Chief Executive Officer", linkedin: "Not publicly available", email: "customercare@ajio.com", phone: "1800-889-9991", website: "https://www.ajio.com/", companyLinkedin: "https://in.linkedin.com/company/ajiolife", partnershipProgram: "Focus is on brands selling on their platform, not technology partnerships.", integration: "", revenue: "", risks: "As a large corporation, partnership decisions may have long lead times. They are a potential customer, not a classic partner.", sources: "https://www.zoominfo.com/c/ajio/384778625, https://www.ajio.com/selfcare, https://in.linkedin.com/company/ajiolife", outreachEmail: "N/A"
+                    name: "AJIO", type: "Technology", subType: "Online Marketplace", totalScore: 8, geographicScore: 4, industryScore: 4, partnerTypeScore: 1, ippScore: 1, regions: "India", industryFocus: "Fashion Retail, Online Marketplace", services: "Online fashion and lifestyle brand.", clients: "Part of Reliance Retail.", decisionMaker: "Vineeth Nair", title: "Chief Executive Officer", linkedin: "Not publicly available", email: "customercare@ajio.com", phone: "1800-889-9991", website: "https://www.ajio.com/", companyLinkedin: "https://in.linkedin.com/company/ajiolife", partnershipProgram: "Focus is on brands selling on their platform, not technology partnerships.", integration: "", revenue: "", risks: "As a large corporation, partnership decisions may have long lead times. They are a potential customer, not a classic partner.", sources: "https://www.zoominfo.com/c/ajio/384778625, https://www.ajio.com/selfcare, https://in.linkedin.com/company/ajiolife", outreachEmail: "N/A", detailedAnalysis: "No detailed analysis available."
                 },
                 {
-                    name: "Blue Dart",      type: "3PL", subType: "3PL Partner",      totalScore: 8,      geographicScore: 4,      industryScore: 3,      partnerTypeScore: 1,      ippScore: 1,      regions: "South Asia, India",      industryFocus: "Logistics, Transportation, Distribution",      services: "Express air, integrated transportation & distribution.",      clients: "Serves a wide range of industries including e-commerce.",      decisionMaker: "Balfour Manuel", title: "Managing Director", linkedin: "https://www.linkedin.com/in/balfour-manuel-98b3751b/", email: "cs@bluedart.com", phone: "1860 233 1234", website: "https://www.bluedart.com/", companyLinkedin: "https://www.linkedin.com/company/blue-dart/", partnershipProgram: "Focus on logistics services, not reselling technology.", integration: "Offers APIs for shipping and tracking.", revenue: "", risks: "Primarily a logistics provider, limited scope for SaaS partnership.", sources: "https://www.bluedart.com/, https://in.linkedin.com/company/blue-dart", outreachEmail: "N/A"
+                    name: "Blue Dart", type: "3PL", subType: "3PL Partner", totalScore: 8, geographicScore: 4, industryScore: 3, partnerTypeScore: 1, ippScore: 1, regions: "South Asia, India", industryFocus: "Logistics, Transportation, Distribution", services: "Express air, integrated transportation & distribution.", clients: "Serves a wide range of industries including e-commerce.", decisionMaker: "Balfour Manuel", title: "Managing Director", linkedin: "https://www.linkedin.com/in/balfour-manuel-98b3751b/", email: "cs@bluedart.com", phone: "1860 233 1234", website: "https://www.bluedart.com/", companyLinkedin: "https://www.linkedin.com/company/blue-dart/", partnershipProgram: "Focus on logistics services, not reselling technology.", integration: "Offers APIs for shipping and tracking.", revenue: "", risks: "Primarily a logistics provider, limited scope for SaaS partnership.", sources: "https://www.bluedart.com/, https://in.linkedin.com/company/blue-dart", outreachEmail: "N/A", detailedAnalysis: "No detailed analysis available."
                 },
                 {
-                    name: "Amazon",      type: "Technology", subType: "Global Marketplace",      totalScore: 7,      geographicScore: 4,      industryScore: 2,      partnerTypeScore: 1,      ippScore: 2,      regions: "Global",      industryFocus: "Multi-category Retail",      services: "E-commerce marketplace, cloud computing (AWS).",      clients: "Global",      decisionMaker: "N/A (Partnerships via Service Provider Network)",      title: "N/A", linkedin: "", email: "", phone: "", website: "https://www.amazon.in/", companyLinkedin: "https://www.linkedin.com/company/amazon/", partnershipProgram: "Amazon Service Provider Network (SPN) is well-established.", integration: "Extensive APIs available for developers.", revenue: "", risks: "Difficult to reach specific decision-makers for bespoke partnerships; process is highly structured.", sources: "https://sell.amazon.in/grow-your-business/service-provider-network, https://business.amazon.in/en/contact-us", outreachEmail: "N/A"
+                    name: "Amazon", type: "Technology", subType: "Global Marketplace", totalScore: 7, geographicScore: 4, industryScore: 2, partnerTypeScore: 1, ippScore: 2, regions: "Global", industryFocus: "Multi-category Retail", services: "E-commerce marketplace, cloud computing (AWS).", clients: "Global", decisionMaker: "N/A (Partnerships via Service Provider Network)", title: "N/A", linkedin: "", email: "", phone: "", website: "https://www.amazon.in/", companyLinkedin: "https://www.linkedin.com/company/amazon/", partnershipProgram: "Amazon Service Provider Network (SPN) is well-established.", integration: "Extensive APIs available for developers.", revenue: "", risks: "Difficult to reach specific decision-makers for bespoke partnerships; process is highly structured.", sources: "https://sell.amazon.in/grow-your-business/service-provider-network, https://business.amazon.in/en/contact-us", outreachEmail: "N/A", detailedAnalysis: "No detailed analysis available."
                 },
                 {
-                    name: "Browntape",      type: "Technology", subType: "Technology Tool",      totalScore: 7,      geographicScore: 4,      industryScore: 3,      partnerTypeScore: 1,      ippScore: 1,      regions: "India",      industryFocus: "E-commerce Management",      services: "Cloud-based multi-channel e-commerce order and inventory management.",      clients: "Online sellers in India.",      decisionMaker: "Piyush Javeria", title: "Founder & CEO", linkedin: "https://www.linkedin.com/in/piyushjaveria/", email: "support@browntape.com", phone: "+91 95950 73311", website: "https://browntape.com/", companyLinkedin: "https://www.linkedin.com/company/browntape-com/", partnershipProgram: "Acquired by Ginesys.", integration: "Integrates with major marketplaces and carts.", revenue: "", risks: "Product overlap with Increff's offerings. Acquired by another company, which might complicate partnerships.", sources: "https://browntape.com/, https://www.linkedin.com/company/browntape-com/", outreachEmail: "N/A"
+                    name: "Browntape", type: "Technology", subType: "Technology Tool", totalScore: 7, geographicScore: 4, industryScore: 3, partnerTypeScore: 1, ippScore: 1, regions: "India", industryFocus: "E-commerce Management", services: "Cloud-based multi-channel e-commerce order and inventory management.", clients: "Online sellers in India.", decisionMaker: "Piyush Javeria", title: "Founder & CEO", linkedin: "https://www.linkedin.com/in/piyushjaveria/", email: "support@browntape.com", phone: "+91 95950 73311", website: "https://browntape.com/", companyLinkedin: "https://www.linkedin.com/company/browntape-com/", partnershipProgram: "Acquired by Ginesys.", integration: "Integrates with major marketplaces and carts.", revenue: "", risks: "Product overlap with Increff's offerings. Acquired by another company, which might complicate partnerships.", sources: "https://browntape.com/, https://www.linkedin.com/company/browntape-com/", outreachEmail: "N/A", detailedAnalysis: "No detailed analysis available."
                 },
                 {
-                    name: "Carriyo",      type: "Technology", subType: "Technology Tool",      totalScore: 6,      geographicScore: 4,      industryScore: 2,      partnerTypeScore: 1,      ippScore: 1,      regions: "Middle East, Europe",      industryFocus: "Logistics, Shipping",      services: "Cloud-based, automated shipping platform.",      clients: "E-commerce brands.",      decisionMaker: "Majed Zambaraji", title: "CEO", linkedin: "https://www.linkedin.com/in/majedzambaraji/", email: "support@carriyo.com", phone: "Not available", website: "https://www.carriyo.com/", companyLinkedin: "https://www.linkedin.com/company/carriyo/", partnershipProgram: "Not specified.", integration: "Integrates with over 100 delivery services.", revenue: "", risks: "Direct competitor in the logistics and fulfillment technology space.", sources: "https://www.carriyo.com/, https://www.linkedin.com/company/carriyo/", outreachEmail: "N/A"
+                    name: "Carriyo", type: "Technology", subType: "Technology Tool", totalScore: 6, geographicScore: 4, industryScore: 2, partnerTypeScore: 1, ippScore: 1, regions: "Middle East, Europe", industryFocus: "Logistics, Shipping", services: "Cloud-based, automated shipping platform.", clients: "E-commerce brands.", decisionMaker: "Majed Zambaraji", title: "CEO", linkedin: "https://www.linkedin.com/in/majedzambaraji/", email: "support@carriyo.com", phone: "Not available", website: "https://www.carriyo.com/", companyLinkedin: "https://www.linkedin.com/company/carriyo/", partnershipProgram: "Not specified.", integration: "Integrates with over 100 delivery services.", revenue: "", risks: "Direct competitor in the logistics and fulfillment technology space.", sources: "https://www.carriyo.com/, https://www.linkedin.com/company/carriyo/", outreachEmail: "N/A", detailedAnalysis: "No detailed analysis available."
                 },
                 {
-                    name: "Borzo",      type: "3PL", subType: "3PL Partner",      totalScore: 5,      geographicScore: 4,      industryScore: 1,      partnerTypeScore: 1,      ippScore: 1,      regions: "India, Multiple Markets",      industryFocus: "Hyperlocal Delivery",      services: "Courier service for swift intra-city deliveries.",      clients: "Businesses and individuals requiring local delivery.",      decisionMaker: "Eugene Panfilov", title: "General Manager, India", linkedin: "https://www.linkedin.com/in/eugene-panfilov-9b5b372b/", email: "info.in@borzodelivery.com", phone: "Not available", website: "https://borzodelivery.com/in", companyLinkedin: "https://www.linkedin.com/company/borzo-in/", partnershipProgram: "API available for integration.", integration: "Yes, via API.", revenue: "", risks: "Very specific focus on hyperlocal delivery, limited scope for broader partnership.", sources: "https://borzodelivery.com/in, https://www.linkedin.com/company/borzo-in/", outreachEmail: "N/A"
+                    name: "Borzo", type: "3PL", subType: "3PL Partner", totalScore: 5, geographicScore: 4, industryScore: 1, partnerTypeScore: 1, ippScore: 1, regions: "India, Multiple Markets", industryFocus: "Hyperlocal Delivery", services: "Courier service for swift intra-city deliveries.", clients: "Businesses and individuals requiring local delivery.", decisionMaker: "Eugene Panfilov", title: "General Manager, India", linkedin: "https://www.linkedin.com/in/eugene-panfilov-9b5b372b/", email: "info.in@borzodelivery.com", phone: "Not available", website: "https://borzodelivery.com/in", companyLinkedin: "https://www.linkedin.com/company/borzo-in/", partnershipProgram: "API available for integration.", integration: "Yes, via API.", revenue: "", risks: "Very specific focus on hyperlocal delivery, limited scope for broader partnership.", sources: "https://borzodelivery.com/in, https://www.linkedin.com/company/borzo-in/", outreachEmail: "N/A", detailedAnalysis: "No detailed analysis available."
                 },
                 {
-                    name: "Codilar",      type: "Consulting", subType: "Consulting Partner",      totalScore: 2,      geographicScore: 1,      industryScore: 1,      partnerTypeScore: 2,      ippScore: 0,      regions: "India, UAE",      industryFocus: "Magento Development",      services: "Technology enablement and web development, specializing in Magento.",      clients: "Various e-commerce businesses.",      decisionMaker: "Hashid Hameed", title: "Founder & CEO", linkedin: "https://www.linkedin.com/in/hashid-hameed-b1ab3949/", email: "info@codilar.com", phone: "+91 8048662 Codilar", website: "https://codilar.com/", companyLinkedin: "https://www.linkedin.com/company/codilar/", partnershipProgram: "Marked as 'Rejected' in the source document.", integration: "Specializes in Magento.", revenue: "", risks: "Marked as 'Rejected' in the source document, suggesting prior negative evaluation. Niche focus on a single platform (Magento).", sources: "https://codilar.com/, https://www.linkedin.com/company/codilar/", outreachEmail: "N/A"
+                    name: "Codilar", type: "Consulting", subType: "Consulting Partner", totalScore: 2, geographicScore: 1, industryScore: 1, partnerTypeScore: 2, ippScore: 0, regions: "India, UAE", industryFocus: "Magento Development", services: "Technology enablement and web development, specializing in Magento.", clients: "Various e-commerce businesses.", decisionMaker: "Hashid Hameed", title: "Founder & CEO", linkedin: "https://www.linkedin.com/in/hashid-hameed-b1ab3949/", email: "info@codilar.com", phone: "+91 8048662 Codilar", website: "https://codilar.com/", companyLinkedin: "https://www.linkedin.com/company/codilar/", partnershipProgram: "Marked as 'Rejected' in the source document.", integration: "Specializes in Magento.", revenue: "", risks: "Marked as 'Rejected' in the source document, suggesting prior negative evaluation. Niche focus on a single platform (Magento).", sources: "https://codilar.com/, https://www.linkedin.com/company/codilar/", outreachEmail: "N/A", detailedAnalysis: "No detailed analysis available."
                 },
                 {
-                    name: "ANS Commerce",      type: "Technology", subType: "E-commerce Solutions",      totalScore: 1,      geographicScore: 0,      industryScore: 0,      partnerTypeScore: 1,      ippScore: 0,      regions: "N/A",      industryFocus: "N/A",      services: "End-to-end e-commerce solutions (defunct).",      clients: "N/A",      decisionMaker: "N/A", title: "N/A", linkedin: "", email: "", phone: "", website: "", companyLinkedin: "", partnershipProgram: "N/A", integration: "", revenue: "", risks: "Company has been shut down after being acquired by Flipkart. It is not a viable partner.", sources: "https://newsletter.failory.com/p/why-flipkart-killed-ans, https://tracxn.com/d/companies/ans-commerce/__37URBK-moBm9KgWiOeXK3U1_2jDj6_rGoz48wQpC0Uw", outreachEmail: "N/A"
+                    name: "ANS Commerce", type: "Technology", subType: "E-commerce Solutions", totalScore: 1, geographicScore: 0, industryScore: 0, partnerTypeScore: 1, ippScore: 0, regions: "N/A", industryFocus: "N/A", services: "End-to-end e-commerce solutions (defunct).", clients: "N/A", decisionMaker: "N/A", title: "N/A", linkedin: "", email: "", phone: "", website: "", companyLinkedin: "", partnershipProgram: "N/A", integration: "", revenue: "", risks: "Company has been shut down after being acquired by Flipkart. It is not a viable partner.", sources: "https://newsletter.failory.com/p/why-flipkart-killed-ans, https://tracxn.com/d/companies/ans-commerce/__37URBK-moBm9KgWiOeXK3U1_2jDj6_rGoz48wQpC0Uw", outreachEmail: "N/A", detailedAnalysis: "No detailed analysis available."
                 }
             ];
 
             const newPartnersData = [
-                { name: "PwC", subType: "Consulting Partner", totalScore: 12, geographicScore: 4, industryScore: 4, partnerTypeScore: 2, ippScore: 2, regions: "Global", industryFocus: "Retail, Technology Implementation", services: "Global consulting for tech implementation.", decisionMaker: "Sanjeev Krishan", title: "Chairperson, PwC in India", linkedin: "https://www.linkedin.com/in/sanjeev-krishan-1b54559/", email: "Not publicly available", phone: "+91 22 6689 1000", website: "https://www.pwc.in/", risks: "Long sales cycles." },
-                { name: "KPMG", subType: "Consulting Partner", totalScore: 12, geographicScore: 4, industryScore: 4, partnerTypeScore: 2, ippScore: 2, regions: "Global", industryFocus: "Retail, Business Advisory", services: "Risk, financial & business advisory.", decisionMaker: "Yezdi Nagporewalla", title: "CEO, KPMG in India", linkedin: "https://www.linkedin.com/in/yezdi-nagporewalla-57959914/", email: "Not publicly available", phone: "+91 22 3989 6000", website: "https://kpmg.com/in/en/home.html", risks: "Complex engagement processes." },
-                { name: "MoEngage", subType: "Technology Partner / Sales", totalScore: 12, geographicScore: 4, industryScore: 4, partnerTypeScore: 3, ippScore: 1, regions: "Global", industryFocus: "Customer Engagement, Retail", services: "Intelligent customer engagement platform.", decisionMaker: "Raviteja Dodda", title: "Founder & CEO", linkedin: "https://www.linkedin.com/in/ravitejadodda/", email: "hello@moengage.com", phone: "Not publicly available", website: "https://www.moengage.com/", risks: "Potential competitor in martech." },
-                { name: "Green Honchos", subType: "Consulting Partner / Agency", totalScore: 12, geographicScore: 4, industryScore: 4, partnerTypeScore: 2, ippScore: 2, regions: "India, North America", industryFocus: "E-commerce Consulting, D2C", services: "Full-stack e-commerce consulting.", decisionMaker: "Navin Joshua", title: "Founder & Director", linkedin: "https://www.linkedin.com/in/navinjoshua/", email: "contact@greenhonchos.com", phone: "+91 98201 82998", website: "https://www.greenhonchos.com/", risks: "" },
-                { name: "Cloverbay Technologies", subType: "Consulting Partner", totalScore: 12, geographicScore: 4, industryScore: 4, partnerTypeScore: 2, ippScore: 2, regions: "India", industryFocus: "E-commerce, Retail", services: "Technical and product consulting.", decisionMaker: "Abhijeet Desai", title: "Founder & CEO", linkedin: "https://www.linkedin.com/in/desaiabhijeet/", email: "info@cloverbay.com", phone: "+91 22 4973 8415", website: "https://www.cloverbay.com/", risks: "May have other tech allegiances." },
-                { name: "NSRCEL (IIM Bangalore)", subType: "Referral Partner / Accelerator", totalScore: 11, geographicScore: 4, industryScore: 4, partnerTypeScore: 3, ippScore: 2, regions: "India", industryFocus: "Startups, Retail, D2C", services: "Business incubator for startups.", decisionMaker: "Anand Sri Ganesh", title: "COO, NSRCEL", linkedin: "https://www.linkedin.com/in/anandsriganesh/", email: "info.nsrcel@iimb.ac.in", phone: "+91 80 2699 3939", website: "https://www.nsrcel.org/", risks: "Source of leads, not a direct sales channel." },
-                { name: "Salesforce Commerce Cloud", subType: "Technology Partner / Platform", totalScore: 11, geographicScore: 4, industryScore: 4, partnerTypeScore: 1, ippScore: 2, regions: "Global", industryFocus: "E-commerce, Retail, CRM", services: "Scalable e-commerce solution.", decisionMaker: "Arundhati Bhattacharya", title: "CEO & Chairperson, Salesforce India", linkedin: "https://www.linkedin.com/in/arundhati-bhattacharya-898336130/", email: "Not publicly available", phone: "1800 420 7332", website: "https://www.salesforce.com/in/products/commerce-cloud/overview/", risks: "Platform to integrate with, not a sales partner." },
-                { name: "Merkle", subType: "Consulting Partner / Agency", totalScore: 11, geographicScore: 4, industryScore: 3, partnerTypeScore: 2, ippScore: 2, regions: "Global", industryFocus: "Customer Experience, Digital Marketing", services: "Customer experience management (CXM).", decisionMaker: "Ankur Warikoo", title: "Board Member, Dentsu India", linkedin: "https://www.linkedin.com/in/ankurwarikoo/", email: "Not publicly available", phone: "Not publicly available", website: "https://www.merkle.com/en", risks: "Large global agency structure." },
-                { name: "DolphinPOS", subType: "Technology Partner / Sales", totalScore: 11, geographicScore: 4, industryScore: 3, partnerTypeScore: 3, ippScore: 1, regions: "USA & India", industryFocus: "Retail, POS", services: "POS software and hardware provider.", decisionMaker: "Not publicly listed", title: "N/A", linkedin: "", email: "sales@dolphinpos.com", phone: "+1-866-564-3999", website: "https://www.dolphinpos.com/", risks: "Hardware focus may not align perfectly." },
-                // AdYogi is already in initialPartners, will be deduplicated
-                { name: "SAP", subType: "Technology Partner (ERP)", totalScore: 10, geographicScore: 4, industryScore: 4, partnerTypeScore: 1, ippScore: 1, regions: "Global", industryFocus: "ERP, Cloud Solutions, Retail", services: "Leading cloud ERP provider.", decisionMaker: "Kulmeet Bawa", title: "President & MD, SAP Indian Subcontinent", linkedin: "https://www.linkedin.com/in/kulmeetbawa/", email: "Not publicly available", phone: "+91 80 4082 9000", website: "https://www.sap.com/india/index.html", risks: "Platform to integrate with, not a sales partner." },
-                { name: "Marmeto", subType: "Consulting Partner / Agency", totalScore: 10, geographicScore: 4, industryScore: 4, partnerTypeScore: 2, ippScore: 2, regions: "India", industryFocus: "E-commerce Development, Shopify", services: "E-commerce design and development.", decisionMaker: "Shashank Kumar", title: "Co-Founder", linkedin: "https://www.linkedin.com/in/shashank-kumar-5b587b28/", email: "hello@marmeto.com", phone: "+91 97399 80992", website: "https://marmeto.com/", risks: "Heavy focus on Shopify." },
-                // AquaOrange is already in initialPartners, will be deduplicated
-                { name: "Ginesys", subType: "Technology Partner (ERP)", totalScore: 10, geographicScore: 4, industryScore: 4, partnerTypeScore: 1, ippScore: 1, regions: "India, Middle East, SEA", industryFocus: "Retail, Omnichannel", services: "Retail management system, POS.", decisionMaker: "Prashant Lohia", title: "Founder & CEO", linkedin: "https://www.linkedin.com/in/prashantlohia/", email: "contact@ginesys.in", phone: "+91 124 464 9700", website: "https://www.ginesys.in/", risks: "Significant product overlap." },
-                { name: "Iksula", subType: "Consulting Partner / Agency", totalScore: 9, geographicScore: 4, industryScore: 3, partnerTypeScore: 2, ippScore: 1, regions: "India, USA", industryFocus: "E-commerce Solutions, Retail", services: "Comprehensive e-commerce solutions.", decisionMaker: "Samir Jhaveri", title: "Founder & CEO", linkedin: "https://www.linkedin.com/in/samirjhaveri/", email: "marketing@iksula.com", phone: "+1 347-464-5254", website: "https://www.iksula.com/", risks: "Some service overlap." },
-                { name: "Enpersoll", subType: "Consulting Partner / System Integrator", totalScore: 9, geographicScore: 4, industryScore: 2, partnerTypeScore: 2, ippScore: 1, regions: "India", industryFocus: "SAP, Digital Transformation", services: "Cloud-first SAP and digital transformation solutions.", decisionMaker: "Not publicly listed", title: "N/A", email: "info@enpersoll.com", phone: "+91 80 4153 5495", website: "https://www.enpersoll.com/", risks: "Primary focus on SAP." },
-                // AJIO is already in initialPartners, will be deduplicated
-                // Blue Dart is already in initialPartners, will be deduplicated
-                { name: "ONDC", subType: "Technology Partner / Network", totalScore: 8, geographicScore: 4, industryScore: 3, partnerTypeScore: 1, ippScore: 1, regions: "India", industryFocus: "Digital Commerce Network", services: "Government-backed open commerce network.", decisionMaker: "T. Koshy", title: "MD & CEO", linkedin: "https://www.linkedin.com/in/t-koshy-4b98581b/", email: "contact@ondc.org", phone: "Not available", website: "https://ondc.org/", risks: "Strategic play, requires integration effort." },
-                { name: "Razorpay", subType: "Technology Partner (Fintech)", totalScore: 8, geographicScore: 4, industryScore: 3, partnerTypeScore: 1, ippScore: 1, regions: "India", industryFocus: "Payments, Invoicing", services: "Leading Indian payment gateway.", decisionMaker: "Harshil Mathur", title: "Co-founder & CEO", linkedin: "https://www.linkedin.com/in/harshilmathur/", email: "support@razorpay.com", phone: "1800 123 1272", website: "https://razorpay.com/", risks: "No direct synergy for reselling SCM/WMS." },
-                { name: "Holisol Logistics", subType: "3PL Partner", totalScore: 8, geographicScore: 4, industryScore: 3, partnerTypeScore: 1, ippScore: 1, regions: "India, UAE, Nigeria", industryFocus: "3PL, Multi-channel Fulfillment", services: "Multi-channel fulfillment solutions.", decisionMaker: "Rahul S Dogar", title: "Co-Founder", linkedin: "https://www.linkedin.com/in/rahul-s-dogar-7b1a2b/", email: "info@holisollogistics.com", phone: "+91 11 4356 6262", website: "https://www.holisollogistics.com/", risks: "Direct competitor in WMS." },
-                { name: "Delhivery", subType: "3PL Partner", totalScore: 8, geographicScore: 4, industryScore: 3, partnerTypeScore: 1, ippScore: 1, regions: "India", industryFocus: "Logistics, 3PL, Supply Chain", services: "Integrated 3rd party logistics.", decisionMaker: "Sahil Barua", title: "Co-founder & CEO", linkedin: "https://www.linkedin.com/in/sahil-barua-6581761/", email: "contact@delhivery.com", phone: "+91 124 6719500", website: "https://www.delhivery.com/", risks: "Potential service overlap." },
-                { name: "DHL Express", subType: "3PL Partner", totalScore: 8, geographicScore: 4, industryScore: 3, partnerTypeScore: 1, ippScore: 1, regions: "Global", industryFocus: "International Logistics", services: "Global express mail and logistics.", decisionMaker: "Country-level leadership", title: "N/A", linkedin: "", email: "Not publicly available", phone: "1800 233 1234", website: "https://www.dhl.com/in-en/home.html", risks: "Large entity, slow to move." },
-                { name: "Edreamz", subType: "Consulting Partner", totalScore: 8, geographicScore: 4, industryScore: 2, partnerTypeScore: 2, ippScore: 1, regions: "India", industryFocus: "Web Development, E-commerce", services: "Web application development agency.", decisionMaker: "Not publicly listed", title: "N/A", email: "info@edreamztech.com", phone: "+91 98711 86959", website: "https://www.edreamztech.com/", risks: "Smaller agency, limited reach." },
-                // Amazon is already in initialPartners, will be deduplicated
-                // Browntape is already in initialPartners, will be deduplicated
-                { name: "Easyecom", subType: "Technology Partner", totalScore: 7, geographicScore: 4, industryScore: 2, partnerTypeScore: 1, ippScore: 1, regions: "India", industryFocus: "E-commerce Operations", services: "Inventory, Order, Warehouse Management.", decisionMaker: "Punit Gupta", title: "Founder & CEO", linkedin: "https://www.linkedin.com/in/punit-gupta-a5717b16/", email: "care@easyecom.io", phone: "+91 96060 46841", website: "https://easyecom.io/", risks: "Direct competitor." },
-                { name: "Expand My Business", subType: "Marketplace / Sales Partner", totalScore: 7, geographicScore: 4, industryScore: 1, partnerTypeScore: 3, ippScore: 1, regions: "India", industryFocus: "B2B Digital Services", services: "Managed B2B digital services marketplace.", decisionMaker: "Nishant Behl", title: "Founder & CEO", linkedin: "https://www.linkedin.com/in/nishantbehl/", email: "sales@expandmybusiness.com", phone: "+91 88002 21242", website: "https://www.expandmybusiness.com/", risks: "Broad focus, not specialized." },
-                { name: "Magento (Adobe Commerce)", subType: "Technology Partner", totalScore: 7, geographicScore: 4, industryScore: 2, partnerTypeScore: 1, ippScore: 1, regions: "Global", industryFocus: "E-commerce Platform", services: "Open-source e-commerce platform.", decisionMaker: "N/A", title: "N/A", email: "", phone: "", website: "https://business.adobe.com/products/magento/magento-commerce.html", risks: "Platform to integrate with." },
-                { name: "Olabi", subType: "Technology Partner (ERP/POS)", totalScore: 7, geographicScore: 4, industryScore: 2, partnerTypeScore: 1, ippScore: 1, regions: "India", industryFocus: "ERP, POS", services: "ERP provider with cloud-POS.", decisionMaker: "Not publicly listed", title: "N/A", email: "connect@olabi.in", phone: "+91 90282 20044", website: "https://olabi.in/", risks: "High product overlap." },
-                { name: "PedalsUp", subType: "Consulting Partner / Agency", totalScore: 7, geographicScore: 4, industryScore: 1, partnerTypeScore: 2, ippScore: 1, regions: "India", industryFocus: "Web Development", services: "Website and web app development.", decisionMaker: "Not publicly listed", title: "N/A", email: "contact@pedalsup.com", phone: "+91 79823 66423", website: "https://pedalsup.com/", risks: "Small agency, general focus." },
-                { name: "Qwikcilver", subType: "Technology Partner (Loyalty)", totalScore: 7, geographicScore: 4, industryScore: 2, partnerTypeScore: 1, ippScore: 1, regions: "India, MEA, SEA", industryFocus: "Gift Cards, Loyalty", services: "Prepaid gift cards and loyalty platform.", decisionMaker: "T P Pratap", title: "Co-Founder & CMO", linkedin: "https://www.linkedin.com/in/t-p-pratap-a61b7b/", email: "info@qwikcilver.com", phone: "+91 80 6718 2100", website: "https://www.qwikcilver.com/", risks: "Complementary, not a direct channel." },
-                // Carriyo is already in initialPartners, will be deduplicated
-                { name: "CreateBytes", subType: "Consulting Partner", totalScore: 6, geographicScore: 4, industryScore: 1, partnerTypeScore: 2, ippScore: 1, regions: "India", industryFocus: "Design, Marketing, Tech", services: "Design, marketing, and tech development.", decisionMaker: "Not publicly listed", title: "N/A", email: "hello@createbytes.com", phone: "+91 95603 05229", website: "https://www.createbytes.com/", risks: "Broad focus." },
-                { name: "Ecom Express", subType: "3PL Partner", totalScore: 6, geographicScore: 4, industryScore: 1, partnerTypeScore: 1, ippScore: 1, regions: "India", industryFocus: "E-commerce Logistics", services: "Express delivery for e-commerce.", decisionMaker: "T. A. Krishnan", title: "Co-founder & CEO", linkedin: "https://www.linkedin.com/in/t-a-krishnan-02b2831b/", email: "sales@ecomexpress.in", phone: "+91 83768 88888", website: "https://ecomexpress.in/", risks: "Limited scope for SaaS partnership." },
-                { name: "Flipkart", subType: "Marketplace", totalScore: 6, geographicScore: 4, industryScore: 1, partnerTypeScore: 1, ippScore: 1, regions: "India", industryFocus: "E-commerce, Multi-category", services: "Leading Indian e-commerce marketplace.", decisionMaker: "Kalyan Krishnamurthy", title: "Group CEO", linkedin: "https://www.linkedin.com/in/kalyan-krishnamurthy-169158/", email: "Not publicly available", phone: "1800 202 9898", website: "https://www.flipkart.com/", risks: "Potential customer, not partner." },
-                { name: "Mswipe", subType: "Technology Partner (Fintech)", totalScore: 6, geographicScore: 4, industryScore: 1, partnerTypeScore: 1, ippScore: 1, regions: "India", industryFocus: "Payments, POS", services: "Payments processing and POS terminals.", decisionMaker: "Manish Patel", title: "Founder & CEO", linkedin: "https://www.linkedin.com/in/manish-patel-865833/", email: "support@mswipe.com", phone: "1800 102 2699", website: "https://www.mswipe.com/", risks: "Limited synergy." },
-                { name: "Myntra", subType: "Marketplace", totalScore: 6, geographicScore: 4, industryScore: 1, partnerTypeScore: 1, ippScore: 1, regions: "India", industryFocus: "Fashion, Lifestyle E-commerce", services: "Online fashion marketplace.", decisionMaker: "Nandita Sinha", title: "CEO", linkedin: "https://www.linkedin.com/in/nandita-sinha-a991b11/", email: "Not publicly available", phone: "Not available", website: "https://www.myntra.com/", risks: "Potential customer, not partner." },
-                { name: "Nykaa Fashion", subType: "Marketplace", totalScore: 6, geographicScore: 4, industryScore: 1, partnerTypeScore: 1, ippScore: 1, regions: "India", industryFocus: "Fashion, Marketplace", services: "Curated fashion marketplace.", decisionMaker: "Adwaita Nayar", title: "Co-Founder & CEO", linkedin: "https://www.linkedin.com/in/adwaita-nayar-94a89312/", email: "support@nykaafashion.com", phone: "+91 22 6221 6221", website: "https://www.nykaafashion.com/", risks: "Potential customer, not partner." },
-                { name: "Nykaa", subType: "Marketplace", totalScore: 6, geographicScore: 4, industryScore: 1, partnerTypeScore: 1, ippScore: 1, regions: "India", industryFocus: "Beauty, Omnichannel Retail", services: "Omnichannel beauty destination.", decisionMaker: "Falguni Nayar", title: "Founder & CEO", linkedin: "https://www.linkedin.com/in/falguni-nayar-4442939/", email: "support@nykaa.com", phone: "+91 22 6221 6221", website: "https://www.nykaa.com/", risks: "Potential customer, not partner." },
-                { name: "OTO", subType: "Technology Partner (Logistics)", totalScore: 6, geographicScore: 4, industryScore: 1, partnerTypeScore: 1, ippScore: 1, regions: "India", industryFocus: "Logistics Management", services: "Logistics management platform.", decisionMaker: "Not publicly listed", title: "N/A", email: "support@otologistics.com", phone: "+91 99996 17886", website: "https://otologistics.com/", risks: "Competes with fulfillment side." },
-                { name: "Shoper 9", subType: "Technology Partner (POS)", totalScore: 6, geographicScore: 4, industryScore: 1, partnerTypeScore: 1, ippScore: 1, regions: "India", industryFocus: "POS, Retail Management", services: "POS application by Tally Solutions.", decisionMaker: "Part of Tally leadership", title: "N/A", email: "support@tallysolutions.com", phone: "1800 425 8859", website: "https://tallysolutions.com/retail/shoper-9/", risks: "Suited for smaller operations." },
-                // Borzo is already in initialPartners, will be deduplicated
-                { name: "Dunzo", subType: "3PL Partner", totalScore: 5, geographicScore: 4, industryScore: 1, partnerTypeScore: 1, ippScore: 0, regions: "India", industryFocus: "Hyperlocal Delivery", services: "Hyperlocal delivery for groceries, etc.", decisionMaker: "Kabeer Biswas", title: "Co-founder & CEO", linkedin: "https://www.linkedin.com/in/kabeerbiswas/", email: "support@dunzo.com", phone: "Not available", website: "https://www.dunzo.com/", risks: "Significant operational challenges." },
-                { name: "Google", subType: "Technology Partner / Marketplace", totalScore: 5, geographicScore: 4, industryScore: 1, partnerTypeScore: 1, ippScore: 1, regions: "Global", industryFocus: "Web, Cloud, Advertising", services: "Search, cloud, advertising platforms.", decisionMaker: "N/A", title: "N/A", email: "Not available", phone: "Not available", website: "https://about.google/", risks: "Difficult to navigate for partnerships." },
-                { name: "Grab", subType: "3PL Partner", totalScore: 5, geographicScore: 4, industryScore: 1, partnerTypeScore: 1, ippScore: 0, regions: "Southeast Asia", industryFocus: "Hyperlocal Delivery", services: "Tech-driven delivery and mobility.", decisionMaker: "Anthony Tan", title: "Group CEO & Co-founder", linkedin: "https://www.linkedin.com/in/anthony-tan-3a643333/", email: "Not publicly available", phone: "Not available", website: "https://www.grab.com/sg/", risks: "Focus on mobility, not SCM." },
-                { name: "Karix", subType: "Technology Tool (CPaaS)", totalScore: 5, geographicScore: 4, industryScore: 1, partnerTypeScore: 1, ippScore: 0, regions: "India, SEA", industryFocus: "Customer Engagement", services: "Communication platform (SMS, Email, etc.).", decisionMaker: "N/A", title: "N/A", email: "sales@karix.io", phone: "1800 266 2229", website: "https://www.kaleyra.com/", risks: "Not aligned with core business." },
-                { name: "OMS Guru", subType: "Technology Partner", totalScore: 5, geographicScore: 4, industryScore: 1, partnerTypeScore: 1, ippScore: 0, regions: "India", industryFocus: "Order Management", services: "Software to process and ship orders.", decisionMaker: "Not publicly listed", title: "N/A", email: "connect@omsguru.com", phone: "Not available", website: "https://www.omsguru.com/", risks: "Direct competitor to OMS." },
-                { name: "QuickBill", subType: "Technology Partner (ERP)", totalScore: 5, geographicScore: 4, industryScore: 1, partnerTypeScore: 1, ippScore: 0, regions: "India", industryFocus: "ERP, Retail", services: "ERP software for retail and trading.", decisionMaker: "Not publicly listed", title: "N/A", email: "mail@quickbill.in", phone: "+91 98250 83863", website: "https://www.quickbill.in/", risks: "Direct competitor." },
-                { name: "Shadowfax", subType: "3PL Partner", totalScore: 5, geographicScore: 4, industryScore: 1, partnerTypeScore: 1, ippScore: 0, regions: "India", industryFocus: "Hyperlocal Logistics", services: "Logistics platform for on-demand delivery.", decisionMaker: "Abhishek Bansal", title: "Co-founder & CEO", linkedin: "https://www.linkedin.com/in/abhishek-bansal-1b544412/", email: "contact@shadowfax.in", phone: "Not available", website: "https://www.shadowfax.in/", risks: "Limited overlap with core business." },
-                { name: "Deewan", subType: "Technology Tool", totalScore: 4, geographicScore: 4, industryScore: 0, partnerTypeScore: 1, ippScore: 0, regions: "India", industryFocus: "Customer Engagement", services: "SMS, Voice, WhatsApp solutions.", decisionMaker: "Not publicly listed", title: "N/A", email: "info@deewan.in", phone: "+91 79-48992429", website: "https://www.deewan.in/", risks: "Not aligned with core business." },
-                { name: "Juspay", subType: "Technology Partner (Fintech)", totalScore: 4, geographicScore: 4, industryScore: 0, partnerTypeScore: 1, ippScore: 0, regions: "India", industryFocus: "Payments", services: "Payments processing solution.", decisionMaker: "Vimal Kumar", title: "Founder & CEO", linkedin: "https://www.linkedin.com/in/vimal-kumar-juspay/", email: "biz@juspay.in", phone: "Not available", website: "https://juspay.in/", risks: "No direct synergy." },
-                { name: "Nykaa Man", subType: "Marketplace", totalScore: 4, geographicScore: 3, industryScore: 1, partnerTypeScore: 1, ippScore: 0, regions: "India", industryFocus: "Men's Grooming", services: "Niche marketplace for men's grooming.", decisionMaker: "Part of Nykaa leadership", title: "N/A", email: "support@nykaaman.com", phone: "+91 22 6221 6221", website: "https://www.nykaaman.com/", risks: "Potential customer, highly niche." },
-                { name: "QAble", subType: "Consulting Partner (QA)", totalScore: 4, geographicScore: 3, industryScore: 1, partnerTypeScore: 2, ippScore: 0, regions: "India, USA", industryFocus: "Software Testing, QA", services: "Software testing and QA consulting.", decisionMaker: "Not publicly listed", title: "N/A", email: "info@qable.io", phone: "+1 470-381-7007", website: "https://qable.io/", risks: "Highly specialized, no sales relevance." },
-                { name: "PayU", subType: "Technology Partner (Fintech)", totalScore: 3, geographicScore: 2, industryScore: 1, partnerTypeScore: 1, ippScore: 0, regions: "Global", industryFocus: "Payments", services: "Payment gateway.", decisionMaker: "Anirban Mukherjee", title: "CEO, PayU India", linkedin: "https://www.linkedin.com/in/anirbanmuk/", email: "contact@payu.in", phone: "Not available", website: "https://payu.in/", risks: "No synergy with core business." },
-                // Codilar is already in initialPartners, will be deduplicated
-                { name: "CRED", subType: "Marketplace / Fintech", totalScore: 2, geographicScore: 1, industryScore: 1, partnerTypeScore: 1, ippScore: 0, regions: "India", industryFocus: "Fintech, Rewards", services: "Credit card bill payment app.", decisionMaker: "Kunal Shah", title: "Founder", linkedin: "https://www.linkedin.com/in/kunalshah1/", email: "support@cred.club", phone: "Not available", website: "https://cred.club/", risks: "Completely different business model." },
-                { name: "Inorbit", subType: "Marketplace (Offline)", totalScore: 2, geographicScore: 1, industryScore: 1, partnerTypeScore: 0, ippScore: 0, regions: "India", industryFocus: "Retail Malls", services: "Chain of shopping malls.", decisionMaker: "Rajneesh Mahajan", title: "CEO", linkedin: "https://www.linkedin.com/in/rajneesh-mahajan-324b3511/", email: "Not publicly available", phone: "+91 22 2871 5500", website: "https://www.inorbit.in/", risks: "Not a tech partner." },
-                { name: "RightChoice", subType: "Technology Tool (Marketing)", totalScore: 2, geographicScore: 1, industryScore: 1, partnerTypeScore: 1, ippScore: 0, regions: "India", industryFocus: "Local Listings", services: "Local listing management.", decisionMaker: "Not publicly listed", title: "N/A", email: "contact@rightchoice.co.in", phone: "+91 97166 79234", website: "http://www.rightchoice.co.in/", risks: "Not relevant to business model." },
-                // ANS Commerce is already in initialPartners, will be deduplicated
+                // *** FIX: Added missing 'type' field to all entries in newPartnersData ***
+                { name: "PwC", type: "Consulting", subType: "Consulting Partner", totalScore: 12, geographicScore: 4, industryScore: 4, partnerTypeScore: 2, ippScore: 2, regions: "Global", industryFocus: "Retail, Technology Implementation", services: "Global consulting for tech implementation.", decisionMaker: "Sanjeev Krishan", title: "Chairperson, PwC in India", linkedin: "https://www.linkedin.com/in/sanjeev-krishan-1b54559/", email: "Not publicly available", phone: "+91 22 6689 1000", website: "https://www.pwc.in/", risks: "Long sales cycles.", detailedAnalysis: "No detailed analysis available." },
+                { name: "KPMG", type: "Consulting", subType: "Consulting Partner", totalScore: 12, geographicScore: 4, industryScore: 4, partnerTypeScore: 2, ippScore: 2, regions: "Global", industryFocus: "Retail, Business Advisory", services: "Risk, financial & business advisory.", decisionMaker: "Yezdi Nagporewalla", title: "CEO, KPMG in India", linkedin: "https://www.linkedin.com/in/yezdi-nagporewalla-57959914/", email: "Not publicly available", phone: "+91 22 3989 6000", website: "https://kpmg.com/in/en/home.html", risks: "Complex engagement processes.", detailedAnalysis: "No detailed analysis available." },
+                { name: "MoEngage", type: "Technology", subType: "Technology Partner / Sales", totalScore: 12, geographicScore: 4, industryScore: 4, partnerTypeScore: 1, ippScore: 3, regions: "Global", industryFocus: "Customer Engagement, Retail", services: "Intelligent customer engagement platform.", decisionMaker: "Raviteja Dodda", title: "Founder & CEO", linkedin: "https://www.linkedin.com/in/ravitejadodda/", email: "hello@moengage.com", phone: "Not publicly available", website: "https://www.moengage.com/", risks: "Potential competitor in martech.", detailedAnalysis: "No detailed analysis available." },
+                { name: "Green Honchos", type: "Consulting", subType: "Consulting Partner / Agency", totalScore: 12, geographicScore: 4, industryScore: 4, partnerTypeScore: 2, ippScore: 2, regions: "India, North America", industryFocus: "E-commerce Consulting, D2C", services: "Full-stack e-commerce consulting.", decisionMaker: "Navin Joshua", title: "Founder & Director", linkedin: "https://www.linkedin.com/in/navinjoshua/", email: "contact@greenhonchos.com", phone: "+91 98201 82998", website: "https://www.greenhonchos.com/", risks: "", detailedAnalysis: "No detailed analysis available." },
+                { name: "Cloverbay Technologies", type: "Consulting", subType: "Consulting Partner", totalScore: 12, geographicScore: 4, industryScore: 4, partnerTypeScore: 2, ippScore: 2, regions: "India", industryFocus: "E-commerce, Retail", services: "Technical and product consulting.", decisionMaker: "Abhijeet Desai", title: "Founder & CEO", linkedin: "https://www.linkedin.com/in/desaiabhijeet/", email: "info@cloverbay.com", phone: "+91 22 4973 8415", website: "https://www.cloverbay.com/", risks: "May have other tech allegiances.", detailedAnalysis: "No detailed analysis available." },
+                { name: "NSRCEL (IIM Bangalore)", type: "Sales", subType: "Referral Partner / Accelerator", totalScore: 11, geographicScore: 4, industryScore: 4, partnerTypeScore: 3, ippScore: 2, regions: "India", industryFocus: "Startups, Retail, D2C", services: "Business incubator for startups.", decisionMaker: "Anand Sri Ganesh", title: "COO, NSRCEL", linkedin: "https://www.linkedin.com/in/anandsriganesh/", email: "info.nsrcel@iimb.ac.in", phone: "+91 80 2699 3939", website: "https://www.nsrcel.org/", risks: "Source of leads, not a direct sales channel.", detailedAnalysis: "No detailed analysis available." },
+                { name: "Salesforce Commerce Cloud", type: "Technology", subType: "Technology Partner / Platform", totalScore: 11, geographicScore: 4, industryScore: 4, partnerTypeScore: 1, ippScore: 2, regions: "Global", industryFocus: "E-commerce, Retail, CRM", services: "Scalable e-commerce solution.", decisionMaker: "Arundhati Bhattacharya", title: "CEO & Chairperson, Salesforce India", linkedin: "https://www.linkedin.com/in/arundhati-bhattacharya-898336130/", email: "Not publicly available", phone: "1800 420 7332", website: "https://www.salesforce.com/in/products/commerce-cloud/overview/", risks: "Platform to integrate with, not a sales partner.", detailedAnalysis: "No detailed analysis available." },
+                { name: "Merkle", type: "Consulting", subType: "Consulting Partner / Agency", totalScore: 11, geographicScore: 4, industryScore: 3, partnerTypeScore: 2, ippScore: 2, regions: "Global", industryFocus: "Customer Experience, Digital Marketing", services: "Customer experience management (CXM).", decisionMaker: "Ankur Warikoo", title: "Board Member, Dentsu India", linkedin: "https://www.linkedin.com/in/ankurwarikoo/", email: "Not publicly available", phone: "Not publicly available", website: "https://www.merkle.com/en", risks: "Large global agency structure.", detailedAnalysis: "No detailed analysis available." },
+                { name: "DolphinPOS", type: "Sales", subType: "Technology Partner / Sales", totalScore: 11, geographicScore: 4, industryScore: 3, partnerTypeScore: 3, ippScore: 1, regions: "USA & India", industryFocus: "Retail, POS", services: "POS software and hardware provider.", decisionMaker: "Not publicly listed", title: "N/A", linkedin: "", email: "sales@dolphinpos.com", phone: "+1-866-564-3999", website: "https://www.dolphinpos.com/", risks: "Hardware focus may not align perfectly.", detailedAnalysis: "No detailed analysis available." },
+                { name: "SAP", type: "Technology", subType: "Technology Partner (ERP)", totalScore: 10, geographicScore: 4, industryScore: 4, partnerTypeScore: 1, ippScore: 1, regions: "Global", industryFocus: "ERP, Cloud Solutions, Retail", services: "Leading cloud ERP provider.", decisionMaker: "Kulmeet Bawa", title: "President & MD, SAP Indian Subcontinent", linkedin: "https://www.linkedin.com/in/kulmeetbawa/", email: "Not publicly available", phone: "+91 80 4082 9000", website: "https://www.sap.com/india/index.html", risks: "Platform to integrate with, not a sales partner.", detailedAnalysis: "No detailed analysis available." },
+                { name: "Marmeto", type: "Consulting", subType: "Consulting Partner / Agency", totalScore: 10, geographicScore: 4, industryScore: 4, partnerTypeScore: 2, ippScore: 2, regions: "India", industryFocus: "E-commerce Development, Shopify", services: "E-commerce design and development.", decisionMaker: "Shashank Kumar", title: "Co-Founder", linkedin: "https://www.linkedin.com/in/shashank-kumar-5b587b28/", email: "hello@marmeto.com", phone: "+91 97399 80992", website: "https://marmeto.com/", risks: "Heavy focus on Shopify.", detailedAnalysis: "No detailed analysis available." },
+                { name: "Ginesys", type: "Technology", subType: "Technology Partner (ERP)", totalScore: 10, geographicScore: 4, industryScore: 4, partnerTypeScore: 1, ippScore: 1, regions: "India, Middle East, SEA", industryFocus: "Retail, Omnichannel", services: "Retail management system, POS.", decisionMaker: "Prashant Lohia", title: "Founder & CEO", linkedin: "https://www.linkedin.com/in/prashantlohia/", email: "contact@ginesys.in", phone: "+91 124 464 9700", website: "https://www.ginesys.in/", risks: "Significant product overlap.", detailedAnalysis: "No detailed analysis available." },
+                { name: "Iksula", type: "Consulting", subType: "Consulting Partner / Agency", totalScore: 9, geographicScore: 4, industryScore: 3, partnerTypeScore: 2, ippScore: 1, regions: "India, USA", industryFocus: "E-commerce Solutions, Retail", services: "Comprehensive e-commerce solutions.", decisionMaker: "Samir Jhaveri", title: "Founder & CEO", linkedin: "https://www.linkedin.com/in/samirjhaveri/", email: "marketing@iksula.com", phone: "+1 347-464-5254", website: "https://www.iksula.com/", risks: "Some service overlap.", detailedAnalysis: "No detailed analysis available." },
+                { name: "Enpersoll", type: "Consulting", subType: "Consulting Partner / System Integrator", totalScore: 9, geographicScore: 4, industryScore: 2, partnerTypeScore: 2, ippScore: 1, regions: "India", industryFocus: "SAP, Digital Transformation", services: "Cloud-first SAP and digital transformation solutions.", decisionMaker: "Not publicly listed", title: "N/A", email: "info@enpersoll.com", phone: "+91 80 4153 5495", website: "https://www.enpersoll.com/", risks: "Primary focus on SAP.", detailedAnalysis: "No detailed analysis available." },
+                { name: "ONDC", type: "Technology", subType: "Technology Partner / Network", totalScore: 8, geographicScore: 4, industryScore: 3, partnerTypeScore: 1, ippScore: 1, regions: "India", industryFocus: "Digital Commerce Network", services: "Government-backed open commerce network.", decisionMaker: "T. Koshy", title: "MD & CEO", linkedin: "https://www.linkedin.com/in/t-koshy-4b98581b/", email: "contact@ondc.org", phone: "Not available", website: "https://ondc.org/", risks: "Strategic play, requires integration effort.", detailedAnalysis: "No detailed analysis available." },
+                { name: "Razorpay", type: "Technology", subType: "Technology Partner (Fintech)", totalScore: 8, geographicScore: 4, industryScore: 3, partnerTypeScore: 1, ippScore: 1, regions: "India", industryFocus: "Payments, Invoicing", services: "Leading Indian payment gateway.", decisionMaker: "Harshil Mathur", title: "Co-founder & CEO", linkedin: "https://www.linkedin.com/in/harshilmathur/", email: "support@razorpay.com", phone: "1800 123 1272", website: "https://razorpay.com/", risks: "No direct synergy for reselling SCM/WMS.", detailedAnalysis: "No detailed analysis available." },
+                { name: "Holisol Logistics", type: "3PL", subType: "3PL Partner", totalScore: 8, geographicScore: 4, industryScore: 3, partnerTypeScore: 1, ippScore: 1, regions: "India, UAE, Nigeria", industryFocus: "3PL, Multi-channel Fulfillment", services: "Multi-channel fulfillment solutions.", decisionMaker: "Rahul S Dogar", title: "Co-Founder", linkedin: "https://www.linkedin.com/in/rahul-s-dogar-7b1a2b/", email: "info@holisollogistics.com", phone: "+91 11 4356 6262", website: "https://www.holisollogistics.com/", risks: "Direct competitor in WMS.", detailedAnalysis: "No detailed analysis available." },
+                { name: "Delhivery", type: "3PL", subType: "3PL Partner", totalScore: 8, geographicScore: 4, industryScore: 3, partnerTypeScore: 1, ippScore: 1, regions: "India", industryFocus: "Logistics, 3PL, Supply Chain", services: "Integrated 3rd party logistics.", decisionMaker: "Sahil Barua", title: "Co-founder & CEO", linkedin: "https://www.linkedin.com/in/sahil-barua-6581761/", email: "contact@delhivery.com", phone: "+91 124 6719500", website: "https://www.delhivery.com/", risks: "Potential service overlap.", detailedAnalysis: "No detailed analysis available." },
+                { name: "DHL Express", type: "3PL", subType: "3PL Partner", totalScore: 8, geographicScore: 4, industryScore: 3, partnerTypeScore: 1, ippScore: 1, regions: "Global", industryFocus: "International Logistics", services: "Global express mail and logistics.", decisionMaker: "Country-level leadership", title: "N/A", linkedin: "", email: "Not publicly available", phone: "1800 233 1234", website: "https://www.dhl.com/in-en/home.html", risks: "Large entity, slow to move.", detailedAnalysis: "No detailed analysis available." },
+                { name: "Edreamz", type: "Consulting", subType: "Consulting Partner", totalScore: 8, geographicScore: 4, industryScore: 2, partnerTypeScore: 2, ippScore: 1, regions: "India", industryFocus: "Web Development, E-commerce", services: "Web application development agency.", decisionMaker: "Not publicly listed", title: "N/A", email: "info@edreamztech.com", phone: "+91 98711 86959", website: "https://www.edreamztech.com/", risks: "Smaller agency, limited reach.", detailedAnalysis: "No detailed analysis available." },
+                { name: "Easyecom", type: "Technology", subType: "Technology Partner", totalScore: 7, geographicScore: 4, industryScore: 2, partnerTypeScore: 1, ippScore: 1, regions: "India", industryFocus: "E-commerce Operations", services: "Inventory, Order, Warehouse Management.", decisionMaker: "Punit Gupta", title: "Founder & CEO", linkedin: "https://www.linkedin.com/in/punit-gupta-a5717b16/", email: "care@easyecom.io", phone: "+91 96060 46841", website: "https://easyecom.io/", risks: "Direct competitor.", detailedAnalysis: "No detailed analysis available." },
+                { name: "Expand My Business", type: "Sales", subType: "Marketplace / Sales Partner", totalScore: 7, geographicScore: 4, industryScore: 1, partnerTypeScore: 3, ippScore: 1, regions: "India", industryFocus: "B2B Digital Services", services: "Managed B2B digital services marketplace.", decisionMaker: "Nishant Behl", title: "Founder & CEO", linkedin: "https://www.linkedin.com/in/nishantbehl/", email: "sales@expandmybusiness.com", phone: "+91 88002 21242", website: "https://www.expandmybusiness.com/", risks: "Broad focus, not specialized.", detailedAnalysis: "No detailed analysis available." },
+                { name: "Magento (Adobe Commerce)", type: "Technology", subType: "Technology Partner", totalScore: 7, geographicScore: 4, industryScore: 2, partnerTypeScore: 1, ippScore: 1, regions: "Global", industryFocus: "E-commerce Platform", services: "Open-source e-commerce platform.", decisionMaker: "N/A", title: "N/A", email: "", phone: "", website: "https://business.adobe.com/products/magento/magento-commerce.html", risks: "Platform to integrate with.", detailedAnalysis: "No detailed analysis available." },
+                { name: "Olabi", type: "Technology", subType: "Technology Partner (ERP/POS)", totalScore: 7, geographicScore: 4, industryScore: 2, partnerTypeScore: 1, ippScore: 1, regions: "India", industryFocus: "ERP, POS", services: "ERP provider with cloud-POS.", decisionMaker: "Not publicly listed", title: "N/A", email: "connect@olabi.in", phone: "+91 90282 20044", website: "https://olabi.in/", risks: "High product overlap.", detailedAnalysis: "No detailed analysis available." },
+                { name: "PedalsUp", type: "Consulting", subType: "Consulting Partner / Agency", totalScore: 7, geographicScore: 4, industryScore: 1, partnerTypeScore: 2, ippScore: 1, regions: "India", industryFocus: "Web Development", services: "Website and web app development.", decisionMaker: "Not publicly listed", title: "N/A", email: "contact@pedalsup.com", phone: "+91 79823 66423", website: "https://pedalsup.com/", risks: "Small agency, general focus.", detailedAnalysis: "No detailed analysis available." },
+                { name: "Qwikcilver", type: "Technology", subType: "Technology Partner (Loyalty)", totalScore: 7, geographicScore: 4, industryScore: 2, partnerTypeScore: 1, ippScore: 1, regions: "India, MEA, SEA", industryFocus: "Gift Cards, Loyalty", services: "Prepaid gift cards and loyalty platform.", decisionMaker: "T P Pratap", title: "Co-Founder & CMO", linkedin: "https://www.linkedin.com/in/t-p-pratap-a61b7b/", email: "info@qwikcilver.com", phone: "+91 80 6718 2100", website: "https://www.qwikcilver.com/", risks: "Complementary, not a direct channel.", detailedAnalysis: "No detailed analysis available." },
+                { name: "CreateBytes", type: "Consulting", subType: "Consulting Partner", totalScore: 6, geographicScore: 4, industryScore: 1, partnerTypeScore: 2, ippScore: 1, regions: "India", industryFocus: "Design, Marketing, Tech", services: "Design, marketing, and tech development.", decisionMaker: "Not publicly listed", title: "N/A", email: "hello@createbytes.com", phone: "+91 95603 05229", website: "https://www.createbytes.com/", risks: "Broad focus.", detailedAnalysis: "No detailed analysis available." },
+                { name: "Ecom Express", type: "3PL", subType: "3PL Partner", totalScore: 6, geographicScore: 4, industryScore: 1, partnerTypeScore: 1, ippScore: 1, regions: "India", industryFocus: "E-commerce Logistics", services: "Express delivery for e-commerce.", decisionMaker: "T. A. Krishnan", title: "Co-founder & CEO", linkedin: "https://www.linkedin.com/in/t-a-krishnan-02b2831b/", email: "sales@ecomexpress.in", phone: "+91 83768 88888", website: "https://ecomexpress.in/", risks: "Limited scope for SaaS partnership.", detailedAnalysis: "No detailed analysis available." },
+                { name: "Flipkart", type: "Technology", subType: "Marketplace", totalScore: 6, geographicScore: 4, industryScore: 1, partnerTypeScore: 1, ippScore: 1, regions: "India", industryFocus: "E-commerce, Multi-category", services: "Leading Indian e-commerce marketplace.", decisionMaker: "Kalyan Krishnamurthy", title: "Group CEO", linkedin: "https://www.linkedin.com/in/kalyan-krishnamurthy-169158/", email: "Not publicly available", phone: "1800 202 9898", website: "https://www.flipkart.com/", risks: "Potential customer, not partner.", detailedAnalysis: "No detailed analysis available." },
+                { name: "Mswipe", type: "Technology", subType: "Technology Partner (Fintech)", totalScore: 6, geographicScore: 4, industryScore: 1, partnerTypeScore: 1, ippScore: 1, regions: "India", industryFocus: "Payments, POS", services: "Payments processing and POS terminals.", decisionMaker: "Manish Patel", title: "Founder & CEO", linkedin: "https://www.linkedin.com/in/manish-patel-865833/", email: "support@mswipe.com", phone: "1800 102 2699", website: "https://www.mswipe.com/", risks: "Limited synergy.", detailedAnalysis: "No detailed analysis available." },
+                { name: "Myntra", type: "Technology", subType: "Marketplace", totalScore: 6, geographicScore: 4, industryScore: 1, partnerTypeScore: 1, ippScore: 1, regions: "India", industryFocus: "Fashion, Lifestyle E-commerce", services: "Online fashion marketplace.", decisionMaker: "Nandita Sinha", title: "CEO", linkedin: "https://www.linkedin.com/in/nandita-sinha-a991b11/", email: "Not publicly available", phone: "Not available", website: "https://www.myntra.com/", risks: "Potential customer, not partner.", detailedAnalysis: "No detailed analysis available." },
+                { name: "Nykaa Fashion", type: "Technology", subType: "Marketplace", totalScore: 6, geographicScore: 4, industryScore: 1, partnerTypeScore: 1, ippScore: 1, regions: "India", industryFocus: "Fashion, Marketplace", services: "Curated fashion marketplace.", decisionMaker: "Adwaita Nayar", title: "Co-Founder & CEO", linkedin: "https://www.linkedin.com/in/adwaita-nayar-94a89312/", email: "support@nykaafashion.com", phone: "+91 22 6221 6221", website: "https://www.nykaafashion.com/", risks: "Potential customer, not partner.", detailedAnalysis: "No detailed analysis available." },
+                { name: "Nykaa", type: "Technology", subType: "Marketplace", totalScore: 6, geographicScore: 4, industryScore: 1, partnerTypeScore: 1, ippScore: 1, regions: "India", industryFocus: "Beauty, Omnichannel Retail", services: "Omnichannel beauty destination.", decisionMaker: "Falguni Nayar", title: "Founder & CEO", linkedin: "https://www.linkedin.com/in/falguni-nayar-4442939/", email: "support@nykaa.com", phone: "+91 22 6221 6221", website: "https://www.nykaa.com/", risks: "Potential customer, not partner.", detailedAnalysis: "No detailed analysis available." },
+                { name: "OTO", type: "3PL", subType: "Technology Partner (Logistics)", totalScore: 6, geographicScore: 4, industryScore: 1, partnerTypeScore: 1, ippScore: 1, regions: "India", industryFocus: "Logistics Management", services: "Logistics management platform.", decisionMaker: "Not publicly listed", title: "N/A", email: "support@otologistics.com", phone: "+91 99996 17886", website: "https://otologistics.com/", risks: "Competes with fulfillment side.", detailedAnalysis: "No detailed analysis available." },
+                { name: "Shoper 9", type: "Technology", subType: "Technology Partner (POS)", totalScore: 6, geographicScore: 4, industryScore: 1, partnerTypeScore: 1, ippScore: 1, regions: "India", industryFocus: "POS, Retail Management", services: "POS application by Tally Solutions.", decisionMaker: "Part of Tally leadership", title: "N/A", email: "support@tallysolutions.com", phone: "1800 425 8859", website: "https://tallysolutions.com/retail/shoper-9/", risks: "Suited for smaller operations.", detailedAnalysis: "No detailed analysis available." },
+                { name: "Dunzo", type: "3PL", subType: "3PL Partner", totalScore: 5, geographicScore: 4, industryScore: 1, partnerTypeScore: 1, ippScore: 0, regions: "India", industryFocus: "Hyperlocal Delivery", services: "Hyperlocal delivery for groceries, etc.", decisionMaker: "Kabeer Biswas", title: "Co-founder & CEO", linkedin: "https://www.linkedin.com/in/kabeerbiswas/", email: "support@dunzo.com", phone: "Not available", website: "https://www.dunzo.com/", risks: "Significant operational challenges.", detailedAnalysis: "No detailed analysis available." },
+                { name: "Google", type: "Technology", subType: "Technology Partner / Marketplace", totalScore: 5, geographicScore: 4, industryScore: 1, partnerTypeScore: 1, ippScore: 1, regions: "Global", industryFocus: "Web, Cloud, Advertising", services: "Search, cloud, advertising platforms.", decisionMaker: "N/A", title: "N/A", email: "Not available", phone: "Not available", website: "https://about.google/", risks: "Difficult to navigate for partnerships.", detailedAnalysis: "No detailed analysis available." },
+                { name: "Grab", type: "3PL", subType: "3PL Partner", totalScore: 5, geographicScore: 4, industryScore: 1, partnerTypeScore: 1, ippScore: 0, regions: "Southeast Asia", industryFocus: "Hyperlocal Delivery", services: "Tech-driven delivery and mobility.", decisionMaker: "Anthony Tan", title: "Group CEO & Co-founder", linkedin: "https://www.linkedin.com/in/anthony-tan-3a643333/", email: "Not publicly available", phone: "Not available", website: "https://www.grab.com/sg/", risks: "Focus on mobility, not SCM.", detailedAnalysis: "No detailed analysis available." },
+                { name: "Karix", type: "Technology", subType: "Technology Tool (CPaaS)", totalScore: 5, geographicScore: 4, industryScore: 1, partnerTypeScore: 1, ippScore: 0, regions: "India, SEA", industryFocus: "Customer Engagement", services: "Communication platform (SMS, Email, etc.).", decisionMaker: "N/A", title: "N/A", email: "sales@karix.io", phone: "1800 266 2229", website: "https://www.kaleyra.com/", risks: "Not aligned with core business.", detailedAnalysis: "No detailed analysis available." },
+                { name: "OMS Guru", type: "Technology", subType: "Technology Partner", totalScore: 5, geographicScore: 4, industryScore: 1, partnerTypeScore: 1, ippScore: 0, regions: "India", industryFocus: "Order Management", services: "Software to process and ship orders.", decisionMaker: "Not publicly listed", title: "N/A", email: "connect@omsguru.com", phone: "Not available", website: "https://www.omsguru.com/", risks: "Direct competitor to OMS.", detailedAnalysis: "No detailed analysis available." },
+                { name: "QuickBill", type: "Technology", subType: "Technology Partner (ERP)", totalScore: 5, geographicScore: 4, industryScore: 1, partnerTypeScore: 1, ippScore: 0, regions: "India", industryFocus: "ERP, Retail", services: "ERP software for retail and trading.", decisionMaker: "Not publicly listed", title: "N/A", email: "mail@quickbill.in", phone: "+91 98250 83863", website: "https://www.quickbill.in/", risks: "Direct competitor.", detailedAnalysis: "No detailed analysis available." },
+                { name: "Shadowfax", type: "3PL", subType: "3PL Partner", totalScore: 5, geographicScore: 4, industryScore: 1, partnerTypeScore: 1, ippScore: 0, regions: "India", industryFocus: "Hyperlocal Logistics", services: "Logistics platform for on-demand delivery.", decisionMaker: "Abhishek Bansal", title: "Co-founder & CEO", linkedin: "https://www.linkedin.com/in/abhishek-bansal-1b544412/", email: "contact@shadowfax.in", phone: "Not available", website: "https://www.shadowfax.in/", risks: "Limited overlap with core business.", detailedAnalysis: "No detailed analysis available." },
+                { name: "Deewan", type: "Technology", subType: "Technology Tool", totalScore: 4, geographicScore: 4, industryScore: 0, partnerTypeScore: 1, ippScore: 0, regions: "India", industryFocus: "Customer Engagement", services: "SMS, Voice, WhatsApp solutions.", decisionMaker: "Not publicly listed", title: "N/A", email: "info@deewan.in", phone: "+91 79-48992429", website: "https://www.deewan.in/", risks: "Not aligned with core business.", detailedAnalysis: "No detailed analysis available." },
+                { name: "Juspay", type: "Technology", subType: "Technology Partner (Fintech)", totalScore: 4, geographicScore: 4, industryScore: 0, partnerTypeScore: 1, ippScore: 0, regions: "India", industryFocus: "Payments", services: "Payments processing solution.", decisionMaker: "Vimal Kumar", title: "Founder & CEO", linkedin: "https://www.linkedin.com/in/vimal-kumar-juspay/", email: "biz@juspay.in", phone: "Not available", website: "https://juspay.in/", risks: "No direct synergy.", detailedAnalysis: "No detailed analysis available." },
+                { name: "Nykaa Man", type: "Technology", subType: "Marketplace", totalScore: 4, geographicScore: 3, industryScore: 1, partnerTypeScore: 1, ippScore: 0, regions: "India", industryFocus: "Men's Grooming", services: "Niche marketplace for men's grooming.", decisionMaker: "Part of Nykaa leadership", title: "N/A", email: "support@nykaaman.com", phone: "+91 22 6221 6221", website: "https://www.nykaaman.com/", risks: "Potential customer, highly niche.", detailedAnalysis: "No detailed analysis available." },
+                { name: "QAble", type: "Consulting", subType: "Consulting Partner (QA)", totalScore: 4, geographicScore: 3, industryScore: 1, partnerTypeScore: 2, ippScore: 0, regions: "India, USA", industryFocus: "Software Testing, QA", services: "Software testing and QA consulting.", decisionMaker: "Not publicly listed", title: "N/A", email: "info@qable.io", phone: "+1 470-381-7007", website: "https://qable.io/", risks: "Highly specialized, no sales relevance.", detailedAnalysis: "No detailed analysis available." },
+                { name: "PayU", type: "Technology", subType: "Technology Partner (Fintech)", totalScore: 3, geographicScore: 2, industryScore: 1, partnerTypeScore: 1, ippScore: 0, regions: "Global", industryFocus: "Payments", services: "Payment gateway.", decisionMaker: "Anirban Mukherjee", title: "CEO, PayU India", linkedin: "https://www.linkedin.com/in/anirbanmuk/", email: "contact@payu.in", phone: "Not available", website: "https://payu.in/", risks: "No synergy with core business.", detailedAnalysis: "No detailed analysis available." },
+                { name: "CRED", type: "Technology", subType: "Marketplace / Fintech", totalScore: 2, geographicScore: 1, industryScore: 1, partnerTypeScore: 1, ippScore: 0, regions: "India", industryFocus: "Fintech, Rewards", services: "Credit card bill payment app.", decisionMaker: "Kunal Shah", title: "Founder", linkedin: "https://www.linkedin.com/in/kunalshah1/", email: "support@cred.club", phone: "Not available", website: "https://cred.club/", risks: "Completely different business model.", detailedAnalysis: "No detailed analysis available." },
+                { name: "Inorbit", type: "Other", subType: "Marketplace (Offline)", totalScore: 2, geographicScore: 1, industryScore: 1, partnerTypeScore: 0, ippScore: 0, regions: "India", industryFocus: "Retail Malls", services: "Chain of shopping malls.", decisionMaker: "Rajneesh Mahajan", title: "CEO", linkedin: "https://www.linkedin.com/in/rajneesh-mahajan-324b3511/", email: "Not publicly available", phone: "+91 22 2871 5500", website: "https://www.inorbit.in/", risks: "Not a tech partner.", detailedAnalysis: "No detailed analysis available." },
+                { name: "RightChoice", type: "Technology", subType: "Technology Tool (Marketing)", totalScore: 2, geographicScore: 1, industryScore: 1, partnerTypeScore: 1, ippScore: 0, regions: "India", industryFocus: "Local Listings", services: "Local listing management.", decisionMaker: "Not publicly listed", title: "N/A", email: "contact@rightchoice.co.in", phone: "+91 97166 79234", website: "http://www.rightchoice.co.in/", risks: "Not relevant to business model.", detailedAnalysis: "No detailed analysis available." },
+                { name: "Spacewalk", type: "Sales", subType: "Agency Partners", totalScore: 14, geographicScore: 4, industryScore: 4, partnerTypeScore: 3, ippScore: 3, regions: "North America (Los Angeles, CA)", industryFocus: "Ecommerce, Retail, D2C, Apparel, Supplements", services: "Ecommerce Innovation Acceleration, Marketing Capabilities Enhancement, Vendor Selection & Implementation", clients: "Vintage Apparel Business, National Pest Control Company, Vitamins & Supplements Retailer", decisionMaker: "Patrick Brady", title: "Co-Founder", linkedin: "https://www.linkedin.com/in/patrickjbrady", email: "patrick.brady@spacewalkwithus.com (unverified)", phone: "Not Found", website: "https://www.spacewalkwithus.com", companyLinkedin: "https://www.linkedin.com/company/spacewalkwithus", partnershipProgram: "Website indicates they 'proudly partner with other industry innovators.'", integration: "Offers vendor selection and implementation services.", revenue: "Not Found", risks: "Appears to be a recently launched agency, which may imply a smaller client base and limited track record.", sources: "spacewalkwithus.com, LinkedIn", outreachEmail: `Subject: Partnership Synergy: Increff + Spacewalk\n\nHi Patrick,\n\nI've been following Spacewalk’s work and I'm impressed by your focus on empowering brands with innovative ecommerce experiences. Your approach to driving both short-term performance and long-term strategic success is exactly what the retail industry needs.\n\nMy name is Shyama Gupta, and I work with Increff. We specialize in the other side of the ecommerce coin: providing the robust back-end technology for inventory optimization, merchandising, and warehouse management that enables brands to scale efficiently. We work with over 150 global brands, helping them ensure their operations can flawlessly support the kind of growth that agencies like Spacewalk stimulate. \n\nI see a powerful potential partnership here. As Spacewalk designs and builds groundbreaking front-end experiences for D2C and retail brands, Increff can ensure that the operational back-end (from demand forecasting to order fulfillment) is perfectly aligned to deliver on the customer promise. Together, we could offer a truly end-to-end solution for ambitious brands.\n\nWould you be open to a brief 15-minute chat next week to explore this further?\n\nBest regards,\n\nShyama Gupta\nPartner Discovery Specialist\nIncreff`, detailedAnalysis: "Spacewalk is an exceptionally strong potential partner for Increff, achieving a perfect score of 14/14.\n\n**Strategic Alignment (14/14):**\n\n* **Geographic Fit (4/4):** Based in North America, a key target region for Increff.\n* **Industry Alignment (4/4):** They have an exclusive focus on ecommerce, D2C, and retail. Their services, such as 'Ecommerce Innovation Acceleration' and 'Vendor selection and implementation,' align perfectly with Increff's offerings.\n* **Partner Type (3/3):** As an 'Agency Partner,' they fall into our highest priority category. They are positioned to refer clients who need to upgrade their backend and operational capabilities to support the ecommerce experiences Spacewalk builds.\n* **IPP Attributes (3/3):** They explicitly mention partnering, have testimonials suggesting deep client relationships, and their business model is inherently collaborative.\n\n**Recommendation:**\n\n**High-Priority Target.** Spacewalk's focus on creating advanced ecommerce experiences directly creates a need for Increff's inventory and warehouse management solutions. A brand that invests in a new front-end with Spacewalk will require a robust back-end to deliver on the customer promises. Together, we can offer a truly end-to-end solution."
+                },
                 {
-                    name: "Spacewalk", subType: "Agency Partner", totalScore: 14, geographicScore: 4, industryScore: 4, partnerTypeScore: 3, ippScore: 3,
-                    regions: "North America (Los Angeles, CA)", industryFocus: "Ecommerce, Retail, D2C, Apparel, Supplements",
-                    services: "Ecommerce Innovation Acceleration, Marketing Capabilities Enhancement, Vendor Selection & Implementation",
-                    clients: "Vintage Apparel Business, National Pest Control Company, Vitamins & Supplements Retailer",
-                    decisionMaker: "Patrick Brady", title: "Co-Founder", linkedin: "https://www.linkedin.com/in/patrickjbrady", email: "patrick.brady@spacewalkwithus.com (unverified)", phone: "Not Found",
-                    website: "https://www.spacewalkwithus.com", companyLinkedin: "https://www.linkedin.com/company/spacewalkwithus",
-                    partnershipProgram: "Website indicates they 'proudly partner with other industry innovators.'",
-                    integration: "Offers vendor selection and implementation services.", revenue: "Not Found",
-                    risks: "Appears to be a recently launched agency, which may imply a smaller client base and limited track record.",
-                    sources: "spacewalkwithus.com, LinkedIn",
-                    outreachEmail: `Subject: Partnership Synergy: Increff + Spacewalk\n\nHi Patrick,\n\nI've been following Spacewalk’s work and I'm impressed by your focus on empowering brands with innovative ecommerce experiences. Your approach to driving both short-term performance and long-term strategic success is exactly what the retail industry needs.\n\nMy name is Shyama Gupta, and I work with Increff. We specialize in the other side of the ecommerce coin: providing the robust back-end technology for inventory optimization, merchandising, and warehouse management that enables brands to scale efficiently. We work with over 150 global brands, helping them ensure their operations can flawlessly support the kind of growth that agencies like Spacewalk stimulate.\n\nI see a powerful potential partnership here. As Spacewalk designs and builds groundbreaking front-end experiences for D2C and retail brands, Increff can ensure that the operational back-end (from demand forecasting to order fulfillment) is perfectly aligned to deliver on the customer promise. Together, we could offer a truly end-to-end solution for ambitious brands.\n\nWould you be open to a brief 15-minute chat next week to explore this further?\n\nBest regards,\n\nShyama Gupta\nIncreff`,
-                    detailedAnalysis: "Spacewalk is an exceptionally strong potential partner for Increff, achieving a perfect score of 14/14.\n\n**Strategic Alignment (14/14):**\n\n* **Geographic Fit (4/4):** Based in North America, a key target region for Increff.\n* **Industry Alignment (4/4):** They have an exclusive focus on ecommerce, D2C, and retail. Their services, such as 'Ecommerce Innovation Acceleration' and 'Vendor selection and implementation,' align perfectly with Increff's offerings.\n* **Partner Type (3/3):** As an 'Agency Partner,' they fall into our highest priority category. They are positioned to refer clients who need to upgrade their backend and operational capabilities to support the new ecommerce experiences Spacewalk builds.\n* **IPP Attributes (3/3):** They explicitly mention partnering, have testimonials suggesting deep client relationships, and their business model is inherently collaborative.\n\n**Recommendation:**\n\n**High-Priority Target.** Spacewalk's focus on creating advanced ecommerce experiences directly creates a need for Increff's inventory and warehouse management solutions. A brand that invests in a new front-end with Spacewalk will require a robust back-end to deliver on the customer promises. This is a perfect symbiotic relationship."
+                    name: "Daily Mentor", type: "Sales", subType: "Referral Partners", totalScore: 13, geographicScore: 4, industryScore: 4, partnerTypeScore: 3, ippScore: 2, regions: "Global, with a strong presence in Australia, North America, and Europe", industryFocus: "E-commerce, Direct-to-Consumer (DTC) brands, Fashion, Lifestyle", services: "Mentorship, Community, Training, Resources for e-commerce founders", clients: "Over 300+ high-growth DTC brands, including OTAA, Ecoy, Mimi & Co, and Nutr", decisionMaker: "Davie Fogarty", title: "Founder", linkedin: "https://au.linkedin.com/in/daviefogarty", email: "davie@davie.co", phone: "Not publicly available", website: "https://dailymentor.co/", companyLinkedin: "https://au.linkedin.com/company/daily-mentor", partnershipProgram: "Yes, they have a 'Become a Partner' program on their website.", integration: "N/A (Referral Partnership)", revenue: "Not publicly available", risks: "The partnership's success depends on the alignment of Increff's offerings with the needs of Daily Mentor's community.", sources: "dailymentor.co, LinkedIn, Trustpilot", detailedAnalysis: "No detailed analysis available."
+                },
+                {
+                    name: "New Day Ecommerce", type: "Sales", subType: "Individual Sales Partner", totalScore: 12, geographicScore: 3, industryScore: 4, partnerTypeScore: 3, ippScore: 2, regions: "Australia, New Zealand", industryFocus: "Ecommerce, Fashion, Retail, Lifestyle, D2C", services: "Shopify Training & Upskilling, Dev Agency Management & UAT, Optimising Search, Merch, & Recommendations, Email & SMS Marketing (CRM), Customer Support & Ticketing System Optimization, Product & Collection Enrichment & SEO, Shopify Setup & Optimisations, Integrations & App Setup, Ecommerce Roadmapping & Marketing Calendar, Temporary Coverage for Leave or Recruitment", clients: "N/A", decisionMaker: "Angela Ludlow", title: "Freelance Ecommerce & CRM Consultant | Founder", linkedin: "https://www.linkedin.com/in/angela-ludlow", email: "angela@newdayecommerce.com", phone: "N/A", website: "https://www.newdayecommerce.com", companyLinkedin: "https://au.linkedin.com/company/new-day-ecommerce", partnershipProgram: "N/A", integration: "Shopify, Klaviyo, Zendesk", revenue: "N/A", risks: "Individual consultant, may have limited bandwidth.", sources: "www.newdayecommerce.com, Angela Ludlow's LinkedIn profile, New Day Ecommerce LinkedIn page", detailedAnalysis: "No detailed analysis available."
+                },
+                {
+                    name: "Vinsinfo", type: "Consulting", subType: "System Integrators", totalScore: 10, geographicScore: 4, industryScore: 3, partnerTypeScore: 2, ippScore: 1, regions: "India, Singapore", industryFocus: "eCommerce, Retail, Fashion", services: "eCommerce Development, Cloud Consulting, AR/VR Solutions, AI & Data Analytics", clients: "Janya Closet, and other undisclosed retail clients", decisionMaker: "Kamalahasan Natarajan", title: "Chief Executive Officer", linkedin: "https://in.linkedin.com/in/nkamalahasan", email: "sales@vinsinfo.com", phone: "+91-44-24359585", website: "https://vinsinfo.com/", companyLinkedin: "https://in.linkedin.com/company/vinsinfo", partnershipProgram: "Partnerships with Shopify, Zoho, AWS, and Meta.", integration: "Experienced in integrating with various eCommerce platforms and ERP systems.", revenue: "$1 to $5 million (USD)", risks: "Primary focus is on technology implementation rather than sales.", detailedAnalysis: "No detailed analysis available."
+                },
+                {
+                    name: "Rubick.ai", type: "Technology", subType: "Technology Partner", totalScore: 12, geographicScore: 4, industryScore: 4, partnerTypeScore: 1, ippScore: 3, regions: "India", industryFocus: "Fashion, Retail, Lifestyle, D2C", services: "AI-powered cataloging, pricing intelligence, and marketing suite for e-commerce.", clients: "Ajio, Myntra, Big Basket, Decathlon, Nature's Basket, Netmeds", decisionMaker: "Kiran Ramakrishna", title: "Founder & CEO", linkedin: "https://in.linkedin.com/in/kiran-ramakrishna-945937a", email: "contactus@rubick.ai", phone: "+91 98861 92920", website: "https://rubick.ai/", companyLinkedin: "https://in.linkedin.com/company/rubickai", partnershipProgram: "Yes", integration: "API Integrations, Omnichannel Support, Multi-Marketplace Listing", revenue: "N/A", risks: "N/A", sources: "rubick.ai, LinkedIn", detailedAnalysis: "No detailed analysis available."
+                },
+                {
+                    name: "Caimera.ai", type: "Technology", subType: "Technology Tools", totalScore: 12, geographicScore: 4, industryScore: 4, partnerTypeScore: 1, ippScore: 3, regions: "Global, with clients in North America, Europe, and the Middle East.", industryFocus: "Exclusively focused on the fashion, lifestyle, and e-commerce sectors.", services: "AI-powered fashion photoshoot generation, AI model creation, virtual outfit try-ons, and automated image editing for marketing and e-commerce.", clients: "H&M, Puma, Steve Madden, Bestseller, Apparel Group, Centrepoint, 6th Street.", decisionMaker: "Kirti Poonia", title: "Founder", linkedin: "https://www.linkedin.com/in/kirtipoonia", email: "Not publicly available", phone: "Not publicly available", website: "https://www.caimera.ai/", companyLinkedin: "https://www.linkedin.com/company/caimera", partnershipProgram: "Creator Partner Program for photographers and AI artists.", integration: "Provides an API for integration with e-commerce platforms and other marketing tools.", revenue: "Not publicly available", risks: "As a relatively new technology, there may be a learning curve for brands to adopt and integrate AI-generated imagery into their workflows.", sources: "caimera.ai, LinkedIn", detailedAnalysis: "No detailed analysis available."
+                },
+                {
+                    name: "Bedford Lane", type: "Sales", subType: "Agency Partners", totalScore: 11, geographicScore: 3, industryScore: 4, partnerTypeScore: 3, ippScore: 1, regions: "Australia, APAC", industryFocus: "Fashion, Lifestyle, D2C", services: "Shopify Plus development, UX/UI Design, CRO, Platform Migration", clients: "Tony Bianco, Lack of Color, Calibre Menswear, Mecca, Bali Body", decisionMaker: "Alex Iversen", title: "Managing Director", linkedin: "https://au.linkedin.com/in/alex-iversen", email: "hello@bedfordlane.co", phone: "N/A", website: "https://www.bedfordlane.co", companyLinkedin: "https://linkedin.com/company/bedford-lane", partnershipProgram: "Official Shopify Plus Partner", integration: "Apparel21, Gorgias, Klaviyo, Loyalty Lion, Okendo", revenue: "Not publicly available", risks: "Primarily focused on the Australian market, which might limit immediate applicability in other key regions for Increff.", detailedAnalysis: "No detailed analysis available."
+                },
+                {
+                    name: "Click Start Digital", type: "Sales", subType: "Agency Partners", totalScore: 11, geographicScore: 3, industryScore: 4, partnerTypeScore: 3, ippScore: 1, regions: "Australia", industryFocus: "E-commerce, D2C, Online Retail", services: "Bespoke Website Creation, Niche Discovery & Supplier Network, Expert Mentorship, Ecommerce Academy", clients: "Serves individual entrepreneurs and startups in the e-commerce space.", decisionMaker: "Samantha Hurst", title: "Founder", linkedin: "https://au.linkedin.com/in/samanthahurst", email: "Not publicly available", phone: "1300 935 653", website: "https://clickstartdigital.com.au/", companyLinkedin: "https://au.linkedin.com/company/click-start-digital", partnershipProgram: "No formal partnership program evident, but their model is based on enabling other businesses.", integration: "Focused on setting up e-commerce stores, likely with Shopify or similar platforms.", revenue: "Not publicly available", risks: "Primary focus is on startups and individuals, may not have experience with larger brands.", detailedAnalysis: "No detailed analysis available."
+                },
+                {
+                    name: "eCom Collab Club", type: "Sales", subType: "Referral Partners", totalScore: 11, geographicScore: 3, industryScore: 4, partnerTypeScore: 3, ippScore: 1, regions: "UK, Europe", industryFocus: "eCommerce, D2C, SaaS, Technology, Agencies", services: "Networking events, community building, content creation", clients: "eCommerce brands, agencies, and SaaS/tech providers", decisionMaker: "Peter Gardner", title: "Co-Founder", linkedin: "https://www.linkedin.com/in/conversion-rate-optimisation/", email: "peter@ecomcollabclub.com", phone: "N/A", website: "https://ecomcollabclub.com/", companyLinkedin: "https://www.linkedin.com/company/ecomcollabclub/", partnershipProgram: "Community and event sponsorships", integration: "N/A", revenue: "N/A", risks: "Limited geographic reach outside of the UK/Europe", detailedAnalysis: "No detailed analysis available."
+                },
+                {
+                    name: "eCom Capital", type: "Sales", subType: "Referral Partners", totalScore: 11, geographicScore: 3, industryScore: 4, partnerTypeScore: 3, ippScore: 1, regions: "Australia, Global", industryFocus: "eCommerce Brands, D2C", services: "eCommerce coaching, growth programs, marketing and scaling strategies for online brands.", clients: "Startups and scaling eCommerce brands (specific client names not listed).", decisionMaker: "Sasha Karabut", title: "Founder & CEO", linkedin: "https://au.linkedin.com/in/sashakarabut", email: "N/A", phone: "N/A", website: "https://ecomcapital.com/", companyLinkedin: "https://www.linkedin.com/company/ecomcapital", partnershipProgram: "No formal program evident, but they partner with platforms like Shopify, Klaviyo, etc.", integration: "N/A (coaching service)", revenue: "N/A", risks: "Primarily focused on coaching and training rather than direct sales or system integration.", detailedAnalysis: "No detailed analysis available."
+                },
+                {
+                    name: "Artie Codes", type: "Sales", subType: "Individual Sales Partners", totalScore: 9, geographicScore: 3, industryScore: 3, partnerTypeScore: 3, ippScore: 0, regions: "Australia", industryFocus: "E-commerce, Fashion, Lifestyle", services: "Custom Shopify Theme Development, Platform Migration (Magento, WooCommerce, Squarespace to Shopify), E-commerce Strategy, Marketing (EDMs, Paid Social)", clients: "Stone & Wood, Fika Swedish Kitchen, Attaquer", decisionMaker: "Richie Tyler", title: "Director, Digital Experience and Development", linkedin: "https://au.linkedin.com/in/richietyler", email: "richie@artie.codes", phone: "N/A", website: "https://artie.codes", companyLinkedin: "https://au.linkedin.com/company/artie-codes", partnershipProgram: "No formal partnership program found. Appears to be a freelance business.", integration: "Specializes in Shopify integrations.", revenue: "N/A", risks: "As a freelance business, scalability and availability may be limited.", detailedAnalysis: "No detailed analysis available."
+                },
+                {
+                    name: "Deckhand Creative", type: "Sales", subType: "Agency Partners", totalScore: 8, geographicScore: 3, industryScore: 2, partnerTypeScore: 3, ippScore: 0, regions: "Australia", industryFocus: "eCommerce, Creatives, Entrepreneurs, Service-based businesses", services: "Shopify Design & Development, Squarespace Website Design, Subbly Subscription Expert, eCommerce Management", clients: "Padtastic Stationery, Anchored Family Law, Words That Work, The Offices, Twodeck, OceanZen, Inseek Identity, Fern Weddings", decisionMaker: "Jamie Wilson", title: "Lead Designer / Managing Director", linkedin: "https://au.linkedin.com/in/jamieleewilson", email: "Not publicly available", phone: "Not publicly available", website: "https://www.deckhandcreative.com.au/", companyLinkedin: "https://au.linkedin.com/company/deckhandcreative", partnershipProgram: "No explicit program found", integration: "Specializes in Shopify, Squarespace, and Subbly platforms.", revenue: "Not publicly available", risks: "Limited geographic focus outside of Australia may not align with Increff's broader target markets. No evidence of a formal partnership program.", detailedAnalysis: "No detailed analysis available."
+                },
+                {
+                    name: "Hopkins Digital", type: "Sales", subType: "Agency Partners", totalScore: 10, geographicScore: 3, industryScore: 3, partnerTypeScore: 3, ippScore: 1, regions: "Australia", industryFocus: "eCommerce / Digital Retailers, Health & Wellness", services: "eCommerce Marketing, Paid Ads (Meta, Google), Marketing Automation, AI Consulting, Website Design & Build", clients: "Carlotta and Gee, Noshu, Twisted Healthy Treats, Paddy's Markets, Dr. Levi's", decisionMaker: "James Hopkins", title: "Founder", linkedin: "https://www.linkedin.com/in/jamesddhopkins/", email: "james@hopkinsdigital.com", phone: "0411 550 555", website: "https://hopkinsdigital.com", companyLinkedin: "https://www.linkedin.com/company/hopkins-digital", partnershipProgram: "No evidence of a formal partnership program on the website.", integration: "Website development and marketing automation suggest technical capabilities for integration.", revenue: "Not publicly available.", risks: "Small company size may limit scalability for large-scale partnerships. Limited co-marketing or partnership program evidence.", detailedAnalysis: "No detailed analysis available."
+                },
+                {
+                    name: "Alinga", type: "Sales", subType: "Agency Partners", totalScore: 12, geographicScore: 3, industryScore: 4, partnerTypeScore: 3, ippScore: 2, regions: "Australia, New Zealand", industryFocus: "eCommerce for Fashion, Lifestyle, D2C, and Retail Brands", services: "eCommerce strategy, web design and development, Shopify Plus expertise, digital marketing, system integrations", clients: "Meyba, BoostLab, Pet Food Australia", decisionMaker: "Adrian Judd", title: "Managing Director", linkedin: "https://au.linkedin.com/in/adrianjudd", email: "adrian@alinga.com.au", phone: "0418 693 764", website: "https://www.alinga.com.au", companyLinkedin: "https://au.linkedin.com/company/alinga-website-design", partnershipProgram: "Shopify Premier Partner", integration: "Integrates with various platforms including Klaviyo, Yotpo, Gorgias, MYOB", revenue: "Not publicly available", risks: "Primarily focused on the Australian market, which might limit immediate applicability in other regions.", detailedAnalysis: "No detailed analysis available."
+                },
+                {
+                    name: "The Modern Data Company", type: "Technology", subType: "Technology Partner", totalScore: 11, geographicScore: 4, industryScore: 3, partnerTypeScore: 2, ippScore: 2, regions: "North America, India, Middle East", industryFocus: "Data Management, AI Readiness, Retail", services: "DataOS Platform, Data Product Hub, Data Integration", clients: "Gap, Lenovo, US Airforce", decisionMaker: "Saurabh Gupta", title: "Chief Strategy and Revenue Officer", linkedin: "https://www.linkedin.com/in/guptsaurabh", email: "saurabh.gupta@themoderndatacompany.com", phone: "N/A", website: "https://www.themoderndatacompany.com/", companyLinkedin: "https://www.linkedin.com/company/themoderndatacompany", partnershipProgram: "Formal partnership programs with Acies Global, CoffeeBeans, and Thoughtworks.", integration: "DataOS platform is designed for integration with various data sources and enterprise systems.", revenue: "$18.4M", risks: "Primary focus is on data engineering and AI, which may be a level deeper than some of Increff's core supply chain and merchandising use cases.", detailedAnalysis: "No detailed analysis available."
+                },
+                {
+                    name: "Netcore Cloud", type: "Technology", subType: "Technology Partner", totalScore: 11, geographicScore: 4, industryScore: 4, partnerTypeScore: 1, ippScore: 2, regions: "India, Middle East, SEA, North America", industryFocus: "E-commerce, Retail, D2C, Fashion, Lifestyle", services: "Customer Engagement, Personalization, Email Marketing, Product Discovery", clients: "Puma, Crocs, Pepe Jeans, Aldo, The Body Shop", decisionMaker: "Kalpit Jain", title: "Group CEO", linkedin: "https://in.linkedin.com/in/kalpitjain", email: "kalpit.jain@netcorecloud.com", phone: "N/A", website: "https://www.netcorecloud.com", companyLinkedin: "https://www.linkedin.com/company/netcore-cloud", partnershipProgram: "Strategic acquisitions and investments", integration: "Email API, Journey Orchestration, Omnichannel Marketing", revenue: "N/A", risks: "Potential for overlapping services with Increff's offerings.", detailedAnalysis: "No detailed analysis available."
+                },
+                {
+                    name: "VISEO", type: "Consulting", subType: "Consulting Partner", totalScore: 9, geographicScore: 4, industryScore: 3, partnerTypeScore: 2, ippScore: 0, regions: "India, USA, Europe, APAC", industryFocus: "Digital transformation across Retail, Automotive, CPG, Finance", services: "ERP Cloud, Custom Dev, Data & AI, SCM, CX, Cybersecurity, Managed Services", clients: "Groupe Rocher, Bridor, DEF Network, Nexans, Eureden", decisionMaker: "Eric Perrier", title: "CEO", linkedin: "https://www.linkedin.com/in/ericperrierviseo/", email: "Not Found", phone: "Not Found", website: "https://www.viseo.com", companyLinkedin: "https://www.linkedin.com/company/viseo", partnershipProgram: "Not Found", integration: "SAP S/4HANA, Microsoft Dynamics, Salesforce, Anaplan, Boomi", revenue: "€360 M (2024)", risks: "Broad industry focus may dilute fashion/retail specialization; no clear partnership program", detailedAnalysis: "No detailed analysis available."
+                },
+                {
+                    name: "Saivana Garments Private Limited", type: "Other", subType: "Manufacturing Partner", totalScore: 7, geographicScore: 4, industryScore: 3, partnerTypeScore: 0, ippScore: 0, regions: "India, France, Italy, USA, Australia, Norway", industryFocus: "High-fashion ladies and children garments", services: "Garment manufacturing, embroidery, block printing, hand-painted fabrics", clients: "Ulla Johnson, Tory Burch, Isabel Marant, Sezane, Bonpoint", decisionMaker: "Amit Rai", title: "Director - Strategy & Operations", linkedin: "https://in.linkedin.com/in/amit-rai-5b6b17244", email: "Not available", phone: "+91 1294913000", website: "https://saivanagarments.com", companyLinkedin: "https://in.linkedin.com/company/saivana-garments-private-limited", partnershipProgram: "Not specified", integration: "Not applicable", revenue: "Not available", risks: "Not a direct fit for Increff's typical partner categories (Sales, Consulting, Tech, 3PL).", detailedAnalysis: "No detailed analysis available."
+                },
+                {
+                    name: "time4leads", type: "Sales", subType: "Sales Partners", totalScore: 7, geographicScore: 1, industryScore: 2, partnerTypeScore: 3, ippScore: 1, regions: "Global (Website does not specify, but client testimonials suggest a global reach)", industryFocus: "Primarily Tech (75% of clients), B2B Sales", services: "Lead Generation, Prospecting, Appointment Setting, LinkedIn Outreach, Cold Email Marketing, Cold Calling, Sales Development", clients: "Micaela Alpers, Dr. Stylianos Kampakis, David Tile, Michael Singer", decisionMaker: "Not Found", title: "Not Found", linkedin: "Not Found", email: "info@time4leads.com", phone: "Not Found", website: "https://time4leads.com/", companyLinkedin: "Not Found", partnershipProgram: "No explicit partnership program found, but they collaborate with clients.", integration: "Not specified, but they work with a wide range of sales software.", revenue: "Not Found", risks: "Limited information available about company size, leadership, and specific experience in the retail/fashion sector.", detailedAnalysis: "No detailed analysis available."
+                },
+                {
+                    name: "Market Disc Media", type: "Sales", subType: "Agency Partners", totalScore: 11, geographicScore: 4, industryScore: 3, partnerTypeScore: 3, ippScore: 1, regions: "India, USA", industryFocus: "B2B, Technology, SaaS", services: "Lead Generation, Demand Generation, Sales Enablement, Content Syndication, Account-Based Marketing", clients: "Technology Companies, SaaS Companies, Marketing Agencies", decisionMaker: "Vinay Singh", title: "Head of Sales Strategy", linkedin: "https://in.linkedin.com/in/vinay-singh-541bb157", email: "contact@marketdisc.com", phone: "Not Found", website: "https://marketdisc.com", companyLinkedin: "https://in.linkedin.com/company/market-disc-media-private-limited", partnershipProgram: "Not explicitly mentioned, but they work with agencies.", integration: "Not specified", revenue: "Not Found", risks: "Limited information on specific fashion/retail clients.", detailedAnalysis: "No detailed analysis available."
+                },
+                {
+                    name: "ElifTech", type: "Consulting", subType: "System Integrator", totalScore: 11, geographicScore: 3, industryScore: 4, partnerTypeScore: 2, ippScore: 2, regions: "USA, Canada, UK, Europe (Austria, Belgium, Denmark, Finland, France, Germany, Ireland, Luxembourg, Netherlands, Norway, Spain, Sweden, Switzerland), Israel, Australia", industryFocus: "Logistics, Supply Chain, Retail, eCommerce, Manufacturing", services: "Custom logistics software development, warehouse management systems, transportation management systems, last-mile delivery solutions, fleet management, inventory management, order management, and data analytics.", clients: "Recreogo, ClassWallet, Atrium Partners, Sendify, Zeno", decisionMaker: "Viktoriia Moroz", title: "Head of Logistics Digital Transformation", linkedin: "https://ua.linkedin.com/in/victoria-moroz", email: "viktoriia.moroz@eliftech.com", phone: "Not publicly available", website: "https://www.eliftech.com/", companyLinkedin: "https://www.linkedin.com/company/eliftech", partnershipProgram: "No explicit program, but collaborates with industry experts.", integration: "EDI and Third-Party Integrations", revenue: "Not publicly available", risks: "Significant operational presence in Ukraine may pose business continuity risks.", detailedAnalysis: "No detailed analysis available."
+                },
+                {
+                    name: "Brainvire Infotech Inc.", type: "Consulting", subType: "System Integrators", totalScore: 12, geographicScore: 4, industryScore: 4, partnerTypeScore: 2, ippScore: 2, regions: "USA, UK, UAE, Canada, Australia, New-Zealand, Singapore", industryFocus: "Retail, eCommerce, Digital Transformation", services: "AI-led Digital Transformation, Ecommerce Development (Magento, Shopify, Odoo, BigCommerce), ERP/CRM, Mobile Apps, Cloud Services, Digital Marketing", clients: "Nike, Southwest Airlines, FOX Sports", decisionMaker: "Chintan Shah", title: "CEO & Founder", linkedin: "https://www.linkedin.com/in/chintan-shah-59176", email: "info@brainvire.com", phone: "+1 (631)-897-7276", website: "https://www.brainvire.com/", companyLinkedin: "https://www.linkedin.com/company/brainvire-infotech-inc", partnershipProgram: "Not explicitly mentioned, but technology partnerships with Adobe, Magento, Odoo, BigCommerce, Microsoft, Shopify, Salesforce, and AWS are highlighted.", integration: "Specializes in ERP and CRM integration, with a focus on platforms like Odoo and Salesforce.", revenue: "Not publicly available", risks: "No immediate risks identified. Their broad service offering could mean a lack of deep specialization in a single area, but their client list suggests a high level of expertise.", detailedAnalysis: "No detailed analysis available."
+                },
+                {
+                    name: "Price Point Buying Inc.", type: "Sales", subType: "Sales Partners", totalScore: 12, geographicScore: 4, industryScore: 4, partnerTypeScore: 3, ippScore: 1, regions: "Global, based in North America", industryFocus: "Fashion, Apparel, Accessories, Footwear, Home", services: "Merchandising and buying consultancy, connecting retailers with brands", clients: "Brick-and-mortar and Online Retailers, National Brands",
+                    decisionMaker: "Lisa Green", title: "President", linkedin: "https://www.linkedin.com/in/lisagreen/", email: "lisa.green@pricepointbuying.com", phone: "N/A", website: "https://pricepointbuying.com", companyLinkedin: "N/A", partnershipProgram: "N/A", integration: "N/A", revenue: "N/A", risks: "Limited public digital presence.", sources: "Internal Document", outreachEmail: "N/A", detailedAnalysis: "No detailed analysis available."
                 }
             ];
 
-            // Function to determine the main 'type' from 'subType'
-            function inferPartnerType(subType) {
-                if (!subType) return "Other";
-                subType = subType.toLowerCase();
-                if (subType.includes("sales") || subType.includes("agency") || subType.includes("referral")) return "Sales";
-                if (subType.includes("consulting") || subType.includes("integrator") || subType.includes("advisory")) return "Consulting";
-                if (subType.includes("technology") || subType.includes("marketplace") || subType.includes("platform") || subType.includes("saas") || subType.includes("erp") || subType.includes("pos") || subType.includes("fintech") || subType.includes("network")) return "Technology";
-                if (subType.includes("3pl") || subType.includes("logistics") || subType.includes("delivery") || subType.includes("warehousing")) return "3PL";
-                return "Other";
-            }
-
-            // Process new partners to add missing 'type' and default values
-            const processedNewPartners = newPartnersData.map(p => ({
-                ...p,
-                type: p.type || inferPartnerType(p.subType),
-                outreachEmail: p.outreachEmail || "N/A",
-                clients: p.clients || "Not specified",
-                partnershipProgram: p.partnershipProgram || "Not specified",
-                integration: p.integration || "Not specified",
-                revenue: p.revenue || "Not specified",
-                sources: p.sources || "Not specified",
-                detailedAnalysis: p.detailedAnalysis || "No detailed analysis available."
-            }));
-
-            // Deduplicate and merge partners
-            const allPartnersMap = new Map();
-            initialPartners.forEach(p => allPartnersMap.set(p.name, p));
-            processedNewPartners.forEach(p => allPartnersMap.set(p.name, p)); // New partners overwrite existing ones if names match
-
-            const mockPartners = Array.from(allPartnersMap.values());
-
-            let copyStatus = {};
-
+            // Combine all partners and initialize variables
+            const allPartners = [...initialPartners, ...newPartnersData];
+            let currentPartners = allPartners;
             const partnerList = document.getElementById('partner-list');
             const filterType = document.getElementById('filter-type');
             const sortBy = document.getElementById('sort-by');
-            
-            function getScoreColor(score, maxScore) {
-                const percentage = (score / maxScore) * 100;
-                if (percentage >= 80) return "bg-green-500";
-                if (percentage >= 60) return "bg-amber-500";
-                return "bg-red-500";
+
+            // --- Utility Functions ---
+
+            // Function to get score class for visual display
+            function getScoreClass(score) {
+                if (score >= 12) return 'bg-green-500';
+                if (score >= 9) return 'bg-yellow-500';
+                return 'bg-red-500';
             }
 
-            function handleCopy(text, id) {
-                navigator.clipboard.writeText(text);
-                copyStatus = { ...copyStatus, [id]: 'Copied!' };
-                renderPartners();
-                setTimeout(() => {
-                    copyStatus = { ...copyStatus, [id]: undefined };
-                    renderPartners();
-                }, 2000);
+            // Function to render a single partner card
+            function renderPartnerCard(partner) {
+                const scoreClass = getScoreClass(partner.totalScore);
+                const scoreTier = partner.totalScore >= 12 ? 'High Potential' : partner.totalScore >= 9 ? 'Strong Fit' : 'Low Priority';
+
+                const cardHtml = `
+                    <div class="partner-card bg-white p-6 rounded-lg shadow-lg border-t-4 ${scoreClass.replace('bg-', 'border-')} transition hover:shadow-xl">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h4 class="text-xl font-bold text-gray-900">${partner.name}</h4>
+                                <p class="text-sm text-gray-500">${partner.subType} | ${partner.regions}</p>
+                            </div>
+                            <div class="text-right">
+                                <span class="block text-2xl font-extrabold text-white px-3 py-1 rounded-full ${scoreClass} shadow-md">${partner.totalScore}</span>
+                                <span class="block text-xs font-semibold mt-1 text-gray-600">${scoreTier}</span>
+                            </div>
+                        </div>
+
+                        <div class="text-sm space-y-2 mb-4 border-t pt-4 border-gray-100">
+                            <p class="text-gray-700"><span class="font-semibold">Industry Focus:</span> ${partner.industryFocus}</p>
+                            <p class="text-gray-700"><span class="font-semibold">Key Services:</span> ${partner.services.substring(0, 70)}...</p>
+                            <p class="text-gray-700"><span class="font-semibold">Type Priority:</span> ${partner.type}</p>
+                        </div>
+                        
+                        <div class="flex justify-between items-center pt-4 border-t border-gray-100">
+                            <button data-name="${partner.name.replace(/'/g, '&#39;')}" class="details-toggle text-sm font-semibold text-increff-blue hover:text-increff-coral transition">Show Details & Scoring</button>
+                            ${partner.outreachEmail && partner.outreachEmail !== 'N/A' ? 
+                                `<button data-outreach-email="${partner.outreachEmail.replace(/\n/g, '\\n').replace(/'/g, '&#39;')}" class="copy-email-btn text-xs bg-increff-coral text-white py-1 px-3 rounded-full hover:bg-red-600 transition">Copy Outreach Email</button>` : ''}
+                        </div>
+
+                        <!-- Hidden Details Section -->
+                        <div class="detailed-info mt-4 pt-4 border-t border-gray-100 hidden">
+                            <h5 class="font-bold text-sm mb-2 text-increff-blue">IPP Score Breakdown:</h5>
+                            <div class="grid grid-cols-2 gap-2 text-xs">
+                                <p>Geo Fit: <span class="font-semibold">${partner.geographicScore} pts</span></p>
+                                <p>Industry: <span class="font-semibold">${partner.industryScore} pts</span></p>
+                                <p>Type: <span class="font-semibold">${partner.partnerTypeScore} pts</span></p>
+                                <p>IPP Attr: <span class="font-semibold">${partner.ippScore} pts</span></p>
+                            </div>
+
+                            <h5 class="font-bold text-sm mt-3 mb-2 text-increff-blue">Point of Contact:</h5>
+                            <div class="text-xs space-y-1">
+                                <p><span class="font-semibold">${partner.decisionMaker || 'N/A'}</span> (${partner.title || 'N/A'})</p>
+                                <p>Email: <a href="mailto:${partner.email}" class="text-increff-coral hover:underline">${partner.email || 'Research Needed'}</a></p>
+                                <p>LinkedIn: <a href="${partner.linkedin}" target="_blank" class="text-increff-coral hover:underline">${partner.linkedin ? 'View Profile' : 'N/A'}</a></p>
+                                <p>Website: <a href="${partner.website}" target="_blank" class="text-increff-coral hover:underline">${partner.website ? 'Visit Site' : 'N/A'}</a></p>
+                            </div>
+                            ${partner.detailedAnalysis && partner.detailedAnalysis !== 'No detailed analysis available.' ? 
+                                `<h5 class="font-bold text-sm mt-3 mb-2 text-increff-blue">Agent's Analysis:</h5><p class="text-xs italic whitespace-pre-wrap">${partner.detailedAnalysis}</p>` : ''}
+                        </div>
+                    </div>
+                `;
+                return cardHtml;
             }
 
-            function renderPartners() {
-                const filterValue = filterType.value;
-                const sortValue = sortBy.value;
+            // Function to handle filtering and sorting
+            function displayPartners() {
+                // Filter Logic
+                const typeFilter = filterType.value;
+                let filteredPartners = allPartners.filter(p => typeFilter === 'all' || p.type === typeFilter);
 
-                let filtered = mockPartners.filter(p => filterValue === 'all' || p.type === filterValue);
-                
-                let sorted = filtered.sort((a, b) => {
-                    if (sortValue === 'totalScore') return b.totalScore - a.totalScore;
-                    if (sortValue === 'name') return a.name.localeCompare(b.name);
+                // Sort Logic
+                const sortKey = sortBy.value;
+                filteredPartners.sort((a, b) => {
+                    if (sortKey === 'totalScore') {
+                        // Descending for score
+                        return b.totalScore - a.totalScore;
+                    } else if (sortKey === 'name') {
+                        // Ascending for name
+                        return a.name.localeCompare(b.name);
+                    }
                     return 0;
                 });
 
-                partnerList.innerHTML = '';
-                if (sorted.length === 0) {
-                    partnerList.innerHTML = `<p class="text-gray-600 md:col-span-2 lg:col-span-3 text-center">No partners found matching the selected criteria.</p>`;
-                    return;
-                }
-
-                sorted.forEach((partner, index) => {
-                    const card = document.createElement('div');
-                    card.className = "border border-gray-200 bg-white rounded-lg p-4 hover:shadow-xl transition-shadow flex flex-col";
-                    card.innerHTML = `
-                        <div class="flex-grow">
-                            <div class="flex justify-between items-start mb-2">
-                                <h3 class="font-bold text-lg text-gray-900">${partner.name}</h3>
-                                <span class="text-2xl font-bold text-increff-blue">${partner.totalScore}/14</span>
-                            </div>
-                            <p class="text-sm text-increff-blue bg-blue-100 rounded-full px-3 py-1 inline-block mb-3">${partner.subType || partner.type} Partner</p>
-                            
-                            <div class="w-full bg-gray-200 rounded-full h-2.5 mb-1">
-                                <div class="${getScoreColor(partner.totalScore, 14)} h-2.5 rounded-full" style="width: ${ (partner.totalScore / 14) * 100}%"></div>
-                            </div>
-                            <p class="text-xs text-gray-500 mb-4">${Math.round((partner.totalScore / 14) * 100)}% Match</p>
-
-                            <div class="space-y-2 text-sm mb-4">
-                                <div class="flex justify-between"><span class="font-medium text-gray-600">Focus:</span> <span class="text-right">${partner.industryFocus}</span></div>
-                                <div class="flex justify-between"><span class="font-medium text-gray-600">Regions:</span> <span class="text-right">${partner.regions}</span></div>
-                            </div>
-
-                            <div class="text-xs bg-gray-50 p-2 rounded-md mb-4">
-                                <div class="grid grid-cols-2 gap-1">
-                                    <div>Geo: ${partner.geographicScore}/4</div>
-                                    <div>Industry: ${partner.industryScore}/4</div>
-                                    <div>Type: ${partner.partnerTypeScore}/3</div>
-                                    <div>IPP: ${partner.ippScore}/3</div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="mt-auto">
-                            <button data-index="${index}" class="toggle-details-btn bg-gray-100 hover:bg-gray-200 text-gray-700 px-3 py-1.5 rounded-md text-xs w-full text-center">
-                                Show Details
-                            </button>
-                            <div class="details-content hidden mt-4 pt-4 border-t border-gray-200 space-y-2 text-xs">
-                                <div>
-                                    <span class="font-medium">Key Services:</span>
-                                    <p class="text-gray-600">${partner.services}</p>
-                                </div>
-                                <div>
-                                    <span class="font-medium">Notable Clients:</span>
-                                    <p class="text-gray-600">${partner.clients}</p>
-                                </div>
-                                ${partner.decisionMaker && partner.decisionMaker !== "N/A" ? `
-                                <div>
-                                    <span class="font-medium">Decision Maker:</span>
-                                    <p class="text-gray-600">${partner.decisionMaker} (${partner.title || 'N/A'})</p>
-                                </div>` : ''}
-                                ${partner.linkedin ? `
-                                <div>
-                                    <span class="font-medium">LinkedIn:</span>
-                                    <p class="text-blue-600 break-all"><a href="${partner.linkedin}" target="_blank">${partner.linkedin}</a></p>
-                                </div>` : ''}
-                                ${partner.email ? `
-                                <div>
-                                    <span class="font-medium">Email:</span>
-                                    <p class="text-green-600"><a href="mailto:${partner.email}">${partner.email}</a></p>
-                                </div>` : ''}
-                                ${partner.phone ? `
-                                <div>
-                                    <span class="font-medium">Phone:</span>
-                                    <p class="text-gray-600">${partner.phone}</p>
-                                </div>` : ''}
-                                ${partner.website ? `
-                                <div>
-                                    <span class="font-medium">Website:</span>
-                                    <p class="text-blue-600 break-all"><a href="${partner.website}" target="_blank">${partner.website}</a></p>
-                                </div>` : ''}
-                                ${partner.companyLinkedin ? `
-                                <div>
-                                    <span class="font-medium">Company LinkedIn:</span>
-                                    <p class="text-blue-600 break-all"><a href="${partner.companyLinkedin}" target="_blank">${partner.companyLinkedin}</a></p>
-                                </div>` : ''}
-                                ${partner.partnershipProgram ? `
-                                <div>
-                                    <span class="font-medium">Partnership Program:</span>
-                                    <p class="text-gray-600">${partner.partnershipProgram}</p>
-                                </div>` : ''}
-                                ${partner.integration ? `
-                                <div>
-                                    <span class="font-medium">Integration Capabilities:</span>
-                                    <p class="text-gray-600">${partner.integration}</p>
-                                </div>` : ''}
-                                ${partner.revenue ? `
-                                <div>
-                                    <span class="font-medium">Estimated Revenue:</span>
-                                    <p class="text-gray-600">${partner.revenue}</p>
-                                </div>` : ''}
-                                ${partner.risks ? `
-                                <div>
-                                    <span class="font-medium text-red-500">Risk Factors:</span>
-                                    <p class="text-red-500">${partner.risks}</p>
-                                </div>` : ''}
-                                ${partner.sources ? `
-                                <div>
-                                    <span class="font-medium">Sources:</span>
-                                    <p class="text-gray-600">${partner.sources}</p>
-                                </div>` : ''}
-                                ${partner.detailedAnalysis ? `
-                                <div>
-                                    <span class="font-medium">Detailed Analysis:</span>
-                                    <p class="text-gray-600 whitespace-pre-wrap">${partner.detailedAnalysis}</p>
-                                </div>` : ''}
-                                ${partner.outreachEmail && partner.outreachEmail !== "N/A" ? `
-                                <div class="pt-2">
-                                    <h4 class="font-medium text-sm text-gray-800 mb-2">Outreach Email Draft</h4>
-                                    <div class="p-3 bg-gray-100 rounded border border-gray-200">
-                                        <pre class="whitespace-pre-wrap text-xs text-gray-800 font-sans">${partner.outreachEmail}</pre>
-                                    </div>
-                                    <button
-                                        onclick="handleCopy(\`${partner.outreachEmail.replace(/`/g, '\\`').replace(/"/g, '&quot;')}\`, \`email-${index}\`)"
-                                        class="mt-2 bg-green-500 hover:bg-green-600 text-white px-4 py-1 rounded text-xs w-full font-semibold"
-                                    >
-                                        ${copyStatus[`email-${index}`] || 'Copy Email Text'}
-                                    </button>
-                                </div>` : ''}
-                            </div>
-                        </div>
-                    `;
-                    partnerList.appendChild(card);
-                });
-            }
-            
-            partnerList.addEventListener('click', function(e) {
-                if (e.target.classList.contains('toggle-details-btn')) {
-                    const details = e.target.nextElementSibling;
-                    const isHidden = details.classList.contains('hidden');
-                    details.classList.toggle('hidden');
-                    e.target.textContent = isHidden ? 'Hide Details' : 'Show Details';
-                }
-            });
-
-            filterType.addEventListener('change', renderPartners);
-            sortBy.addEventListener('change', renderPartners);
-
-            const scoringTabs = document.querySelectorAll('.scoring-tab');
-            const scoringContents = document.querySelectorAll('.scoring-tab-content');
-            scoringTabs.forEach(tab => {
-                tab.addEventListener('click', () => {
-                    scoringTabs.forEach(t => t.classList.replace('tab-active', 'tab-inactive'));
-                    tab.classList.replace('tab-inactive', 'tab-active');
-                    
-                    scoringContents.forEach(c => c.classList.add('hidden'));
-                    document.getElementById(`${tab.dataset.tab}-content`).classList.remove('hidden');
-                });
-            });
-
-            function updateSummaries() {
-                if (mockPartners.length === 0) return;
-                const sortedByScore = [...mockPartners].sort((a,b) => b.totalScore - a.totalScore);
-                const sortedByGeo = [...mockPartners].sort((a,b) => b.geographicScore - a.geographicScore);
-                const sortedByIndustry = [...mockPartners].sort((a,b) => b.industryScore - a.industryScore);
-                const sortedByType = [...mockPartners].sort((a,b) => b.partnerTypeScore - a.partnerTypeScore);
-
-                document.getElementById('summary-top-rec').textContent = `${sortedByScore[0].name} (${sortedByScore[0].totalScore}/14)`;
-                document.getElementById('summary-geo-fit').textContent = `${sortedByGeo[0].name} (${sortedByGeo[0].geographicScore}/4)`;
-                document.getElementById('summary-industry-fit').textContent = `${sortedByIndustry[0].name} (${sortedByIndustry[0].industryScore}/4)`;
-                document.getElementById('summary-type-fit').textContent = `${sortedByType[0].name} (${sortedByType[0].type})`;
+                currentPartners = filteredPartners;
+                partnerList.innerHTML = filteredPartners.map(renderPartnerCard).join('');
+                updateSummaryMetrics();
             }
 
-            let partnerTypeChartInstance = null;
+            // Function to update the summary section
+            function updateSummaryMetrics() {
+                const totalPartners = allPartners.length;
+                const highPotential = allPartners.filter(p => p.totalScore >= 12);
+                const strongFit = allPartners.filter(p => p.totalScore >= 9 && p.totalScore < 12);
+                const lowPriority = allPartners.filter(p => p.totalScore < 9);
 
-            function updatePartnerTypeChart() {
-                if (partnerTypeChartInstance) {
-                    partnerTypeChartInstance.destroy();
-                }
-                const currentPartnerTypes = mockPartners.reduce((acc, partner) => {
-                    acc[partner.type] = (acc[partner.type] || 0) + 1;
+                document.getElementById('total-partners').textContent = totalPartners;
+                document.getElementById('high-potential-count').textContent = highPotential.length;
+                document.getElementById('strong-fit-count').textContent = strongFit.length;
+                document.getElementById('low-priority-count').textContent = lowPriority.length;
+
+                // Top Recommendation
+                const topRec = highPotential.length > 0 ? highPotential[0].name : (strongFit.length > 0 ? strongFit[0].name : 'N/A');
+                document.getElementById('summary-top-rec').textContent = topRec;
+
+                // Simple aggregation for other metrics
+                const allRegions = allPartners.flatMap(p => p.regions ? p.regions.split(',').map(r => r.trim()) : []);
+                const regionCounts = allRegions.reduce((acc, region) => {
+                    acc[region] = (acc[region] || 0) + 1;
+                    return acc;
+                }, {});
+                const bestGeoFit = Object.entries(regionCounts).sort(([, countA], [, countB]) => countB - countA)[0];
+                document.getElementById('summary-geo-fit').textContent = bestGeoFit ? bestGeoFit[0] : 'N/A';
+
+                const allIndustryScores = allPartners.map(p => ({ name: p.name, score: p.industryScore }));
+                const bestIndustryFit = allIndustryScores.sort((a, b) => b.score - a.score)[0];
+                document.getElementById('summary-industry-fit').textContent = bestIndustryFit ? `${bestIndustryFit.name} (Score ${bestIndustryFit.score})` : 'N/A';
+
+                const allTypes = allPartners.map(p => p.type);
+                const typeCounts = allTypes.reduce((acc, type) => {
+                    acc[type] = (acc[type] || 0) + 1;
+                    return acc;
+                }, {});
+                const highestPriorityType = Object.entries(typeCounts).sort(([, countA], [, countB]) => countB - countA)[0];
+                document.getElementById('summary-type-fit').textContent = highestPriorityType ? `${highestPriorityType[0]} (${highestPriorityType[1]} partners)` : 'N/A';
+
+                updateChart(allPartners);
+            }
+
+            // --- Chart.js Initialization and Update ---
+            let partnerChart;
+            function updateChart(data) {
+                const typeCounts = data.reduce((acc, p) => {
+                    acc[p.type] = (acc[p.type] || 0) + 1;
                     return acc;
                 }, {});
 
+                const labels = Object.keys(typeCounts);
+                const counts = Object.values(typeCounts);
+
+                if (partnerChart) {
+                    partnerChart.data.labels = labels;
+                    partnerChart.data.datasets[0].data = counts;
+                    partnerChart.update();
+                    return;
+                }
+
                 const ctx = document.getElementById('partnerTypeChart').getContext('2d');
-                partnerTypeChartInstance = new Chart(ctx, {
+                partnerChart = new Chart(ctx, {
                     type: 'doughnut',
                     data: {
-                        labels: Object.keys(currentPartnerTypes),
+                        labels: labels,
                         datasets: [{
-                            label: 'Partner Types',
-                            data: Object.values(currentPartnerTypes),
-                            backgroundColor: ['var(--increff-blue)', '#10B981', '#F59E0B', '#6366F1', 'var(--increff-coral)'],
-                            borderColor: '#FFFFFF',
-                            borderWidth: 2
+                            data: counts,
+                            backgroundColor: [
+                                'rgba(12, 43, 75, 0.8)',     // Increff Blue (Sales)
+                                'rgba(234, 83, 91, 0.8)',    // Increff Coral (Consulting)
+                                'rgba(16, 185, 129, 0.8)',   // Green (Technology)
+                                'rgba(245, 158, 11, 0.8)',   // Amber (3PL)
+                                'rgba(156, 163, 175, 0.8)'   // Gray (Other)
+                            ],
+                            hoverBackgroundColor: [
+                                'rgba(12, 43, 75, 1)',
+                                'rgba(234, 83, 91, 1)',
+                                'rgba(16, 185, 129, 1)',
+                                'rgba(245, 158, 11, 1)',
+                                'rgba(156, 163, 175, 1)'
+                            ],
+                            borderWidth: 1
                         }]
                     },
                     options: {
                         responsive: true,
                         maintainAspectRatio: false,
+                        cutout: '75%',
                         plugins: {
                             legend: {
                                 position: 'bottom',
+                                labels: {
+                                    font: { family: 'Montserrat' }
+                                }
                             },
                             tooltip: {
                                 callbacks: {
@@ -793,7 +774,7 @@
                                         if (context.parsed !== null) {
                                             label += context.parsed;
                                         }
-                                        return label;
+                                        return label + ' partners';
                                     }
                                 }
                             }
@@ -802,31 +783,64 @@
                 });
             }
 
-            renderPartners();
-            updateSummaries();
-            updatePartnerTypeChart();
+            // --- Event Listeners & Initial Calls ---
 
-            filterType.addEventListener('change', () => {
-                renderPartners();
-                updatePartnerTypeChart();
-                updateSummaries();
-            });
-            sortBy.addEventListener('change', () => {
-                renderPartners();
-                updateSummaries();
+            // Dashboard Filter/Sort Listeners
+            filterType.addEventListener('change', displayPartners);
+            sortBy.addEventListener('change', displayPartners);
+
+            // Details Toggle Listener (Delegation)
+            partnerList.addEventListener('click', function(event) {
+                if (event.target.classList.contains('details-toggle')) {
+                    const card = event.target.closest('.partner-card');
+                    const details = card.querySelector('.detailed-info');
+                    const button = event.target;
+
+                    details.classList.toggle('hidden');
+                    button.textContent = details.classList.contains('hidden') ? 'Show Details & Scoring' : 'Hide Details & Scoring';
+                } else if (event.target.classList.contains('copy-email-btn')) {
+                    const emailContent = event.target.dataset.outreachEmail.replace(/\\n/g, '\n');
+                    
+                    const textArea = document.createElement('textarea');
+                    textArea.value = emailContent;
+                    document.body.appendChild(textArea);
+                    textArea.select();
+                    
+                    try {
+                        document.execCommand('copy');
+                        event.target.textContent = 'Copied!';
+                        setTimeout(() => {
+                            event.target.textContent = 'Copy Outreach Email';
+                        }, 2000);
+                    } catch (err) {
+                        console.error('Failed to copy text: ', err);
+                    }
+                    document.body.removeChild(textArea);
+                }
             });
 
-            const mobileMenuButton = document.getElementById('mobile-menu-button');
-            const mobileMenu = document.getElementById('mobile-menu');
-            mobileMenuButton.addEventListener('click', () => {
-                mobileMenu.classList.toggle('hidden');
-            });
-            
-            document.querySelectorAll('#mobile-menu a').forEach(link => {
-                link.addEventListener('click', () => {
-                    mobileMenu.classList.add('hidden');
+            // Scoring Tab Listener
+            document.querySelectorAll('.scoring-tab').forEach(tab => {
+                tab.addEventListener('click', function() {
+                    document.querySelectorAll('.scoring-tab').forEach(t => {
+                        t.classList.remove('tab-active');
+                        t.classList.add('tab-inactive');
+                    });
+                    document.querySelectorAll('.scoring-tab-content').forEach(c => c.classList.add('hidden'));
+
+                    this.classList.add('tab-active');
+                    this.classList.remove('tab-inactive');
+                    document.getElementById(this.dataset.tab + '-content').classList.remove('hidden');
                 });
             });
+
+            // Mobile Menu Toggle
+            document.getElementById('mobile-menu-button').addEventListener('click', function() {
+                document.getElementById('mobile-menu').classList.toggle('hidden');
+            });
+
+            // Initial rendering
+            displayPartners();
         });
     </script>
 </body>
